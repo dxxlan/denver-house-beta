@@ -12,7 +12,7 @@
 </head><body class="gaming">
 <header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html" class=on>Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
 <header class="ghero"><div class="wrap"><div>
-<span class="online rv"><i></i>Davner is online</span>
+<span class="online rv unk" id="steam"><i></i><b id="steamtxt">Checking Steam...</b></span>
 <h1 class="rv d1">Davner <span class="neon">Gaming</span></h1>
 <p class="rv d2">Book a gaming session with Davner. Pick a game, pick your hours, and he won't pull up.</p>
 <div class="rv d3"><a class="btn" href="#book">Book a session</a></div></div>
@@ -56,8 +56,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // Paste your NEW gaming template ID between the quotes below:
-const GAMING_TEMPLATE_ID="template_hi8vnft";
-const PUBLIC_KEY="JdQ8zdBI_Ipxvpgml",SERVICE_ID="service_ut7wle2";
+const GAMING_TEMPLATE_ID="PASTE_GAMING_TEMPLATE_ID";
+const PUBLIC_KEY="xzn7gx42gmVqx1rWY",SERVICE_ID="service_1v79vlo";
 emailjs.init({publicKey:PUBLIC_KEY});
 const gform=document.getElementById('gForm'),gbtn=document.getElementById('gbtn');
 const gnote=document.getElementById('gnote'),gdone=document.getElementById('gdone');
@@ -73,4 +73,27 @@ if(game==='warframe'){gdone.querySelector('h3').textContent='Session requested y
 gform.style.display='none';gdone.style.display='block'}
 catch(err){gbtn.disabled=false;gbtn.textContent='Request session';alert('Could not send. Check the EmailJS keys in gaming.html.')}});
 </script>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script>
+// Live Steam status for Davner (from your Cloudflare Worker /steam)
+(function(){
+var el=document.getElementById('steam'),tx=document.getElementById('steamtxt');
+if(!el)return;
+function set(cls,txt){el.classList.remove('game','on','away','off','unk');el.classList.add(cls);tx.textContent=txt}
+if(typeof AI_URL!=='string'||AI_URL.indexOf('https://')!==0){set('unk','Steam status unavailable');return}
+function load(){
+  fetch(AI_URL.replace(/\/$/,'')+'/steam').then(function(r){return r.json()}).then(function(j){
+    if(j.error)return set('unk','Steam status unavailable');
+    if(!j.visible)return set('unk','Steam profile is private');
+    if(j.game)return set('game','Davner is playing '+j.game);
+    var s=j.state;
+    if(s===0)return set('off','Davner is offline');
+    if(s===2)return set('away','Davner is busy');
+    if(s===3)return set('away','Davner is away');
+    if(s===4)return set('away','Davner is snoozing');
+    set('on','Davner is online');
+  }).catch(function(){set('unk','Steam status unavailable')});
+}
+load();setInterval(function(){if(!document.hidden)load()},60000);
+})();
+</script></body></html>

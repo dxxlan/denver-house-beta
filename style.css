@@ -226,12 +226,17 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:.88rem}footer .wrap{displ
 
 .locbtns{display:flex;gap:10px;flex-wrap:wrap}
 
-/* ride buttons: brand colours. Change PickMe's colour on the --pm line if it is not exact. */
-.ride{gap:8px;--pm:#FDB913}
+/* ride button (Uber) */
+.ride{gap:8px}
 .ride .rp{font-weight:600;opacity:.85}
 .ride .rw{display:inline-flex;align-items:center;font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
 .ride img{display:block;height:20px;width:auto}
 .ride.has .rt{display:none}
 .btn.ride.uber{background:#000;color:#fff}
-.btn.ride.pickme{background:var(--pm);color:#1a1a1a}
 .ridenote{margin:14px 0 0;font-size:.82rem;color:var(--mute)}
+
+/* Steam status pill (gaming page) */
+.online{max-width:100%}.online b{font-weight:800}
+.online.game{color:#35d07f;border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.1)}
+.online.away{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}.online.away i{background:#fbbf24;animation:none}
+.online.off,.online.unk{color:#9aa1bd;border-color:#232849;background:rgba(255,255,255,.03)}.online.off i,.online.unk i{background:#6b7280;animation:none}
