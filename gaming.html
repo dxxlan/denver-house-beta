@@ -11,22 +11,28 @@
 </style>
 </head><body class="gaming">
 <header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html" class=on>Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
-<header class="ghero"><div class="wrap"><div>
+<header class="ghero" id="ghero"><div class="gbanner" id="gbanner"></div><div class="wrap">
+<div class="gtext">
 <span class="online rv unk" id="steam"><i></i><b id="steamtxt">Checking Steam...</b></span>
 <h1 class="rv d1">Davner <span class="neon">Gaming</span></h1>
 <p class="rv d2">Book a gaming session with Davner. Pick a game, pick your hours, and he won't pull up.</p>
-<div class="rv d3"><a class="btn" href="#book">Book a session</a></div></div>
-<div class="pad rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div></div></header>
+<div class="gbtns rv d3"><a class="btn" href="#book">Book a session</a><a class="btn o" href="#top">See his top games</a></div></div>
+<aside class="pcard rv d2 unk" id="pcard">
+<div class="ptop"><div class="pav"><span>D</span><img id="pav" alt=""><i></i></div><div class="pinfo"><b id="pname">Davner</b><small id="pstat">Checking Steam...</small></div></div>
+<div class="pmeta"><div><small>Level</small><b id="plevel">-</b></div><div><small>Games</small><b id="pgames">-</b></div><div><small>Hours</small><b id="phours">-</b></div></div>
+<a class="btn o" id="plink" href="https://steamcommunity.com/" target="_blank" rel="noopener">View Steam profile</a>
+</aside></div></header>
 <section style="padding-top:30px"><div class="wrap"><div class="gstats">
 <div class="gst rv"><small>Skill level</small><b>Debatable</b></div>
 <div class="gst rv d1"><small>Ping</small><b>100+ ms</b></div>
 <div class="gst rv d2"><small>Snacks</small><b>Not included</b></div></div></div></section>
+<section id="top" style="padding-top:20px;display:none"><div class="wrap"><div class="eye rv">Most played</div><h2 class="rv">Davner's top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="eye rv">How it works</div><div class="steps">
 <div class="step rv"><i>01</i><h3>Pick a game</h3><p>Choose from the list in the form below.</p></div>
 <div class="step rv d1"><i>02</i><h3>Choose your hours</h3><p>From 1 hour to 5 or more.</p></div>
 <div class="step rv d2"><i>03</i><h3>Wait for Davner</h3><p>He won't reply.</p></div></div></div></section>
 <section id="book" style="padding-top:20px"><div class="wrap"><div class="eye rv">Book a session</div><h2 class="rv">Request your game.</h2>
-<div class="gform rv"><form id="gForm"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+<div class="gform rv"><div class="gtip" id="gtip"></div><form id="gForm"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
 <div class="row"><label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input type="email" name="email" required></label></div>
 <div class="row"><label>Game<select name="game" required>
 <option value="" disabled selected>Select a game</option>
@@ -56,8 +62,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // Paste your NEW gaming template ID between the quotes below:
-const GAMING_TEMPLATE_ID="PASTE_GAMING_TEMPLATE_ID";
-const PUBLIC_KEY="xzn7gx42gmVqx1rWY",SERVICE_ID="service_1v79vlo";
+const GAMING_TEMPLATE_ID="template_hi8vnft";
+const PUBLIC_KEY="JdQ8zdBI_Ipxvpgml",SERVICE_ID="service_ut7wle2";
 emailjs.init({publicKey:PUBLIC_KEY});
 const gform=document.getElementById('gForm'),gbtn=document.getElementById('gbtn');
 const gnote=document.getElementById('gnote'),gdone=document.getElementById('gdone');
@@ -69,31 +75,68 @@ gnote.textContent='';void gnote.offsetWidth;
 if(game==='roblox (his fav game)'){gnote.textContent="Session not requested. Go fuck yourself.";return} // blocked: nothing is sent, not even to EmailJS
 gbtn.disabled=true;gbtn.textContent='Sending...';
 try{await emailjs.send(SERVICE_ID,GAMING_TEMPLATE_ID,{name:f.name.value,email:f.email.value,game:f.game.value,hours:f.hours.value,date:f.date.value,message:f.message.value||'(none)'});
-if(game==='warframe'){gdone.querySelector('h3').textContent='Session requested you larper';gdone.querySelector('p').style.display='none'} // sent normally, different message
+if(game==='warframe'){gdone.querySelector('h3').textContent='Session requested you larper';gdone.querySelector('p').style.display='none'}
+else if(window.DG&&window.DG.game){gdone.querySelector('p').textContent='Davner is in '+window.DG.game+' right now, so he definitely will not pull up. Please do not call him.'} // tie-in with his live Steam status
 gform.style.display='none';gdone.style.display='block'}
 catch(err){gbtn.disabled=false;gbtn.textContent='Request session';alert('Could not send. Check the EmailJS keys in gaming.html.')}});
 </script>
 <script src="script.js"></script>
 <script>
-// Live Steam status for Davner (from your Cloudflare Worker /steam)
+// Live Steam status, profile card, top games and banner (data comes from your Cloudflare Worker)
 (function(){
-var el=document.getElementById('steam'),tx=document.getElementById('steamtxt');
-if(!el)return;
-function set(cls,txt){el.classList.remove('game','on','away','off','unk');el.classList.add(cls);tx.textContent=txt}
-if(typeof AI_URL!=='string'||AI_URL.indexOf('https://')!==0){set('unk','Steam status unavailable');return}
-function load(){
-  fetch(AI_URL.replace(/\/$/,'')+'/steam').then(function(r){return r.json()}).then(function(j){
-    if(j.error)return set('unk','Steam status unavailable');
-    if(!j.visible)return set('unk','Steam profile is private');
-    if(j.game)return set('game','Davner is playing '+j.game);
-    var s=j.state;
-    if(s===0)return set('off','Davner is offline');
-    if(s===2)return set('away','Davner is busy');
-    if(s===3)return set('away','Davner is away');
-    if(s===4)return set('away','Davner is snoozing');
-    set('on','Davner is online');
-  }).catch(function(){set('unk','Steam status unavailable')});
+var $=function(i){return document.getElementById(i)};
+window.DG={game:null};
+var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var CDN='https://cdn.akamai.steamstatic.com/steam/apps/';
+var el=$('steam'),tx=$('steamtxt'),pc=$('pcard'),hero=$('ghero'),bn=$('gbanner'),tip=$('gtip'),cur=0;
+function fmt(n){return Number(n).toLocaleString()}
+function ago(ts){var s=Date.now()/1000-ts;if(s<3600)return Math.max(1,Math.round(s/60))+' minutes ago';if(s<86400)return Math.round(s/3600)+' hours ago';return Math.round(s/86400)+' days ago'}
+function setState(cls,txt,sub){[el,pc].forEach(function(n){n.classList.remove('game','on','away','off','unk');n.classList.add(cls)});tx.textContent=txt;$('pstat').textContent=sub||txt}
+function banner(id){
+  if(id===cur)return;cur=id;
+  if(!id){hero.classList.remove('has-banner');return}
+  var im=new Image();
+  im.onload=function(){if(cur!==id)return;bn.style.backgroundImage='url('+im.src+')';hero.classList.add('has-banner')};
+  im.onerror=function(){if(im.src.indexOf('library_hero')>-1)im.src=CDN+id+'/header.jpg'};
+  im.src=CDN+id+'/library_hero.jpg';
 }
+function apply(j){
+  if(j.name)$('pname').textContent=j.name;
+  if(j.avatar){var a=$('pav');a.onload=function(){a.parentNode.classList.add('has')};a.src=j.avatar}
+  if(j.url)$('plink').href=j.url;
+  if(j.error){setState('unk','Steam status unavailable');return}
+  if(!j.visible){window.DG.game=null;banner(0);tip.textContent='';setState('unk','Steam profile is private','Profile is private');return}
+  window.DG.game=j.game||null;
+  if(j.game){setState('game','Davner is playing '+j.game,'Playing '+j.game);banner(j.gameid);tip.textContent='Davner is in '+j.game+' right now. Good luck.';return}
+  banner(0);tip.textContent='';
+  var s=j.state;
+  if(s===0)setState('off','Davner is offline',j.lastlogoff?'Last online '+ago(j.lastlogoff):'Offline');
+  else if(s===2)setState('away','Davner is busy','Busy');
+  else if(s===3)setState('away','Davner is away','Away');
+  else if(s===4)setState('away','Davner is snoozing','Snoozing');
+  else setState('on','Davner is online','Online');
+}
+function renderMore(j){
+  if(j.error||!j.visible||!j.top||!j.top.length)return;
+  $('plevel').textContent=j.level==null?'-':fmt(j.level);$('pgames').textContent=fmt(j.count);$('phours').textContent=fmt(j.total_hours);
+  $('topsum').textContent=fmt(j.total_hours)+' hours across '+fmt(j.count)+' games. Yes, really.';
+  var box=$('tg'),max=j.top[0].hours;box.innerHTML='';$('top').style.display='block';
+  j.top.forEach(function(g,i){
+    var a=document.createElement('a');a.className='tc rv';a.href='https://store.steampowered.com/app/'+g.appid;a.target='_blank';a.rel='noopener';
+    a.style.setProperty('--img','url('+CDN+g.appid+'/header.jpg)');a.style.setProperty('--w',Math.max(6,Math.round(g.hours/max*100))+'%');a.style.transitionDelay=(i*0.1)+'s';
+    var rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+    var ti=document.createElement('div');ti.className='ti';
+    var nm=document.createElement('b');nm.textContent=g.name;
+    var hs=document.createElement('small');hs.textContent=fmt(g.hours)+' hours';
+    var bar=document.createElement('div');bar.className='bar';bar.appendChild(document.createElement('i'));
+    ti.appendChild(nm);ti.appendChild(hs);ti.appendChild(bar);a.appendChild(rk);a.appendChild(ti);box.appendChild(a);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add('in')})});
+  });
+}
+if(!base){setState('unk','Steam status unavailable');return}
+function load(){fetch(base+'/steam').then(function(r){return r.json()}).then(apply).catch(function(){setState('unk','Steam status unavailable')})}
 load();setInterval(function(){if(!document.hidden)load()},60000);
+fetch(base+'/steam/more').then(function(r){return r.json()}).then(renderMore).catch(function(){});
 })();
-</script></body></html>
+</script>
+</body></html>
