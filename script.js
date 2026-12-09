@@ -13,6 +13,40 @@ const t=()=>nav.classList.toggle('s',scrollY>40);
 if(hero){t();addEventListener('scroll',t,{passive:true})}else nav.classList.add('l');
 const bg=$('#burger');
 if(bg){bg.addEventListener('click',()=>nav.classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')))}
+// Live theme: the whole site reacts to what Davner is doing on Steam (data from the Worker /steam)
+try{(function(){
+  if(typeof AI_URL!=='string'||AI_URL.indexOf('https://')!==0)return;
+  var base=AI_URL.replace(/\/$/,''),root=document.documentElement,wrap=document.querySelector('.nav .wrap');
+  if(!wrap)return;
+  // game colours: [name contains, main colour, second colour]. Add your own lines here.
+  var PAL=[['minecraft','#3f8f3f','#8b5a2b'],['call of duty','#6b7d3a','#f59e0b'],['halo','#3b8f5a','#22d3ee'],['repo','#ea580c','#facc15'],['lethal','#f97316','#facc15'],['warframe','#0ea5e9','#eab308'],['roblox','#e2231a','#00a2ff'],['grand theft','#22a352','#f59e0b'],['gta','#22a352','#f59e0b'],['forza','#2563eb','#f97316'],['crew','#0284c7','#f43f5e'],['blood strike','#dc2626','#f59e0b'],['farlight','#7c3aed','#f97316'],['garry','#f97316','#38bdf8'],['red dead','#b91c1c','#a16207'],['rust','#c2410c','#a8a29e'],['counter-strike','#d97706','#0ea5e9'],['team fortress','#b8472a','#5b7a9d'],['dota','#dc2626','#94a3b8'],['fortnite','#7c3aed','#38bdf8'],['apex','#dc2626','#f59e0b'],['valorant','#e11d48','#22d3ee'],['cyberpunk','#eab308','#06b6d4'],['elden','#ca8a04','#a16207']];
+  function colours(name){var n=(name||'').toLowerCase(),i;for(i=0;i<PAL.length;i++)if(n.indexOf(PAL[i][0])>-1)return [PAL[i][1],PAL[i][2]];var h=0;for(i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return ['hsl('+h+' 70% 45%)','hsl('+((h+40)%360)+' 75% 52%)']}
+  var title0=document.title,badge=null,meta=document.querySelector('meta[name="theme-color"]'),made=false,meta0=meta?meta.getAttribute('content'):null;
+  function setAcc(a,b){[root,document.body].forEach(function(n){n.style.setProperty('--acc',a);n.style.setProperty('--cy',b)})}
+  function clearAcc(){[root,document.body].forEach(function(n){n.style.removeProperty('--acc');n.style.removeProperty('--cy')})}
+  function setMeta(c){
+    if(c){if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.appendChild(meta);made=true}meta.setAttribute('content',c)}
+    else if(meta){if(made){meta.remove();meta=null;made=false}else if(meta0!==null)meta.setAttribute('content',meta0)}
+  }
+  function mk(){var a=document.createElement('a');a.className='live';a.href='gaming.html';a.innerHTML='<i></i><span class="zs">Zzz</span><span class="t"></span>';
+    wrap.querySelector('.logo').insertAdjacentElement('afterend',a);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add('show')})});return a}
+  function show(cls,txt){if(!badge)badge=mk();badge.className='live show '+cls;badge.querySelector('.t').textContent=txt}
+  function hide(){if(badge){badge.remove();badge=null}}
+  function apply(j){
+    root.classList.remove('is-live','is-asleep');
+    if(!j||j.error||!j.visible){hide();clearAcc();document.title=title0;setMeta(null);return}
+    if(j.game){var c=colours(j.game);setAcc(c[0],c[1]);root.classList.add('is-live');show('game','LIVE · '+j.game);document.title='● LIVE · '+title0;setMeta(c[0]);return}
+    document.title=title0;
+    if(j.state===0){setAcc('#7d8aa6','#9aa7c2');root.classList.add('is-asleep');show('zz','Davner is asleep');setMeta('#7d8aa6');return}
+    clearAcc();setMeta(null);
+    if(j.state===2||j.state===3||j.state===4)show('away',j.state===2?'Davner is busy':j.state===4?'Davner is snoozing':'Davner is away');
+    else show('on','Davner is online');
+  }
+  try{var c0=JSON.parse(sessionStorage.getItem('dh-steam'));if(c0&&Date.now()-c0.t<600000)apply(c0.j)}catch(e){}
+  function load(){fetch(base+'/steam').then(function(r){return r.json()}).then(function(j){try{sessionStorage.setItem('dh-steam',JSON.stringify({t:Date.now(),j:j}))}catch(e){}apply(j)}).catch(function(){})}
+  load();setInterval(function(){if(!document.hidden)load()},60000);
+})()}catch(e){}
 // gallery lightbox
 const lb=$('#lb');
 if(lb){
