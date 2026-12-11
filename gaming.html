@@ -13,10 +13,9 @@
 <header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html" class=on>Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
 <header class="ghero" id="ghero"><div class="gbanner" id="gbanner"></div><div class="wrap">
 <div class="gtext">
-<span class="online rv unk" id="steam"><i></i><b id="steamtxt">Checking Steam...</b></span>
 <h1 class="rv d1">Davner <span class="neon">Gaming</span></h1>
 <p class="rv d2">Book a gaming session with Davner. Pick a game, pick your hours, and he won't pull up.</p>
-<div class="gbtns rv d3"><a class="btn" href="#book">Book a session</a><a class="btn o" href="#top">See his top games</a></div></div>
+<div class="gbtns rv d3"><a class="btn" href="#book">Book a session</a></div></div>
 <aside class="pcard rv d2 unk" id="pcard">
 <div class="ptop"><div class="pav"><span>D</span><img id="pav" alt=""><i></i></div><div class="pinfo"><b id="pname">Davner</b><small id="pstat">Checking Steam...</small></div></div>
 <div class="pmeta"><div><small>Level</small><b id="plevel">-</b></div><div><small>Games</small><b id="pgames">-</b></div><div><small>Hours</small><b id="phours">-</b></div></div>
@@ -26,7 +25,10 @@
 <div class="gst rv"><small>Skill level</small><b>Debatable</b></div>
 <div class="gst rv d1"><small>Ping</small><b>100+ ms</b></div>
 <div class="gst rv d2"><small>Snacks</small><b>Not included</b></div></div></div></section>
-<section id="top" style="padding-top:20px;display:none"><div class="wrap"><div class="eye rv">Most played</div><h2 class="rv">Davner's top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div></section>
+<section id="top" style="padding-top:20px;display:none"><div class="wrap"><div class="gcols" id="gcols">
+<div class="gcol" id="recent"><div class="eye rv">Recently played</div><h2 class="rv">Last 2 weeks.</h2><p class="topsum rv" id="recsum"></p><div class="tg" id="rg"></div></div>
+<div class="gcol"><div class="eye rv">Most played</div><h2 class="rv">Top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div>
+</div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="eye rv">How it works</div><div class="steps">
 <div class="step rv"><i>01</i><h3>Pick a game</h3><p>Choose from the list in the form below.</p></div>
 <div class="step rv d1"><i>02</i><h3>Choose your hours</h3><p>From 1 hour to 5 or more.</p></div>
@@ -91,7 +93,7 @@ var CDN='https://cdn.akamai.steamstatic.com/steam/apps/';
 var el=$('steam'),tx=$('steamtxt'),pc=$('pcard'),hero=$('ghero'),bn=$('gbanner'),tip=$('gtip'),cur=0;
 function fmt(n){return Number(n).toLocaleString()}
 function ago(ts){var s=Date.now()/1000-ts;if(s<3600)return Math.max(1,Math.round(s/60))+' minutes ago';if(s<86400)return Math.round(s/3600)+' hours ago';return Math.round(s/86400)+' days ago'}
-function setState(cls,txt,sub){[el,pc].forEach(function(n){n.classList.remove('game','on','away','off','unk');n.classList.add(cls)});tx.textContent=txt;$('pstat').textContent=sub||txt}
+function setState(cls,txt,sub){[el,pc].forEach(function(n){if(!n)return;n.classList.remove('game','on','away','off','unk');n.classList.add(cls)});if(tx)tx.textContent=txt;$('pstat').textContent=sub||txt}
 function banner(id){
   if(id===cur)return;cur=id;
   if(!id){hero.classList.remove('has-banner');return}
@@ -116,22 +118,35 @@ function apply(j){
   else if(s===4)setState('away','Davner is snoozing','Snoozing');
   else setState('on','Davner is online','Online');
 }
-function renderMore(j){
-  if(j.error||!j.visible||!j.top||!j.top.length)return;
-  $('plevel').textContent=j.level==null?'-':fmt(j.level);$('pgames').textContent=fmt(j.count);$('phours').textContent=fmt(j.total_hours);
-  $('topsum').textContent=fmt(j.total_hours)+' hours across '+fmt(j.count)+' games. Yes, really.';
-  var box=$('tg'),max=j.top[0].hours;box.innerHTML='';$('top').style.display='block';
-  j.top.forEach(function(g,i){
+function cards(box,list){
+  box.innerHTML='';
+  var max=list.length?list[0].v:1;
+  list.forEach(function(g,i){
     var a=document.createElement('a');a.className='tc rv';a.href='https://store.steampowered.com/app/'+g.appid;a.target='_blank';a.rel='noopener';
-    a.style.setProperty('--img','url('+CDN+g.appid+'/header.jpg)');a.style.setProperty('--w',Math.max(6,Math.round(g.hours/max*100))+'%');a.style.transitionDelay=(i*0.1)+'s';
+    a.style.setProperty('--img','url('+CDN+g.appid+'/header.jpg)');a.style.setProperty('--w',Math.max(6,Math.round(g.v/max*100))+'%');a.style.transitionDelay=(i*0.1)+'s';
     var rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
     var ti=document.createElement('div');ti.className='ti';
     var nm=document.createElement('b');nm.textContent=g.name;
-    var hs=document.createElement('small');hs.textContent=fmt(g.hours)+' hours';
+    var hs=document.createElement('small');hs.textContent=g.label;
     var bar=document.createElement('div');bar.className='bar';bar.appendChild(document.createElement('i'));
     ti.appendChild(nm);ti.appendChild(hs);ti.appendChild(bar);a.appendChild(rk);a.appendChild(ti);box.appendChild(a);
     requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add('in')})});
   });
+}
+function hrs(m){return m<60?m+' min':(Math.round(m/6)/10)+' hours'}
+function renderMore(j){
+  if(j.error||!j.visible||!j.top||!j.top.length)return;
+  $('plevel').textContent=j.level==null?'-':fmt(j.level);$('pgames').textContent=fmt(j.count);$('phours').textContent=fmt(j.total_hours);
+  $('topsum').textContent=fmt(j.total_hours)+' hours across '+fmt(j.count)+' games. Yes, really.';
+  cards($('tg'),j.top.map(function(g){return {appid:g.appid,name:g.name,v:g.hours,label:fmt(g.hours)+' hours'}}));
+  var rec=j.recent;
+  if(rec===undefined){$('recent').style.display='none';$('gcols').classList.add('solo')}
+  else{
+    $('recent').style.display='';$('gcols').classList.remove('solo');
+    if(rec.length){$('recsum').textContent='What he has been up to lately.';cards($('rg'),rec.map(function(g){return {appid:g.appid,name:g.name,v:g.minutes,label:hrs(g.minutes)}}))}
+    else{$('recsum').textContent='Nothing in the last 2 weeks. Suspicious.';$('rg').innerHTML=''}
+  }
+  $('top').style.display='block';
 }
 if(!base){setState('unk','Steam status unavailable');return}
 function load(){fetch(base+'/steam').then(function(r){return r.json()}).then(apply).catch(function(){setState('unk','Steam status unavailable')})}

@@ -283,28 +283,12 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:.88rem}footer .wrap{displ
 .gtip:empty{display:none}
 @media(max-width:820px){.ghero{padding:130px 0 50px}.ghero .wrap{grid-template-columns:1fr}.tc{padding:16px 18px;gap:12px}.rk{width:30px;font-size:1.6rem}}
 
-/* ===== Live theme: site reacts to Davner's Steam game ===== */
-@property --acc{syntax:'<color>';inherits:true;initial-value:#ff6a3d}
-@property --cy{syntax:'<color>';inherits:true;initial-value:#22d3ee}
-html,body{transition:--acc 1.4s ease,--cy 1.4s ease}
-.nav .live{margin-left:14px;margin-right:auto;display:inline-flex;align-items:center;gap:8px;max-width:320px;padding:6px 14px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--nc);background:rgba(127,127,127,.16);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);opacity:0;transform:translateY(-4px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color 1s}
-.nav .live.show{opacity:1;transform:none}
-.nv:has(.live) .logo{margin-right:0}
-.live i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:lp 1.8s infinite}
-@keyframes lp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
-.live.on i{background:#35d07f}.live.away i{background:#fbbf24;animation:none}
-.live .t{overflow:hidden;text-overflow:ellipsis;max-width:250px}
-.live .zs{display:none}
-.live.zz i{display:none}
-.live.zz .zs{display:inline-block;animation:zzz 2.4s ease-in-out infinite}
-@keyframes zzz{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-html.is-live body:not(.gaming)::before,html.is-asleep body:not(.gaming)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;animation:glowin 1.6s ease both;background:radial-gradient(720px 440px at 92% -6%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 70%),radial-gradient(560px 360px at -4% 105%,color-mix(in srgb,var(--cy) 14%,transparent),transparent 70%)}
-@keyframes glowin{from{opacity:0}}
-html.is-asleep .hero>img{filter:saturate(.7) brightness(.92)}
-@media(max-width:820px){
-  .nav .live{position:absolute;top:72px;left:50%;margin:0;transform:translate(-50%,-4px);color:#fff;background:rgba(14,17,22,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .nav .live.show{transform:translate(-50%,0)}
-  .nav.open .live{opacity:0;pointer-events:none}
-  .nv:has(.live) .logo{margin-right:auto}
-}
-@media(prefers-reduced-motion:reduce){.live i,.live .zs{animation:none!important}}
+
+/* ===== Gaming page: recently played + most played columns, white chat input ===== */
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.gcols.solo{grid-template-columns:1fr}
+.gcol h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+@media(max-width:900px){.gcols{grid-template-columns:1fr;gap:44px}}
+.gaming .chat input{background:#fff;color:#0e1116;border-color:#e5e7eb}
+.gaming .chat input:focus{background:#fff;border-color:#0e1116;box-shadow:none}
+.gaming .chat input::placeholder{color:#8b929e}
