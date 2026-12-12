@@ -181,6 +181,24 @@ function persona(d){
   return ['The Wanderer','Never stays with one game for too long.'];
 }
 
+function R(i,m){var x=Math.sin(i*127.1+m*311.7)*43758.5453;return x-Math.floor(x)}
+function deco(t){
+  var h='',i;
+  if(t==='rings'||t==='pulse'){for(i=0;i<4;i++)h+='<i style="--s:'+(140+i*130)+'px;--d:'+(i*0.9)+'s"></i>'}
+  else if(t==='bars'){for(i=0;i<16;i++)h+='<i style="--h:'+(20+Math.round(R(i,1)*70))+'%;--d:'+(R(i,2)*1.4).toFixed(2)+'s"></i>'}
+  else if(t==='wave'){h='<svg viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 60 Q100 0 200 60 T400 60 T600 60 T800 60 V120 H0Z"/></svg><svg viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 70 Q100 20 200 70 T400 70 T600 70 T800 70 V120 H0Z"/></svg>'}
+  else if(t==='stars'){for(i=0;i<46;i++)h+='<i style="left:'+(R(i,3)*100).toFixed(1)+'%;top:'+(R(i,4)*100).toFixed(1)+'%;--z:'+(1+Math.round(R(i,5)*2))+'px;--d:'+(R(i,6)*3).toFixed(2)+'s"></i>';h+='<b></b>'}
+  else if(t==='shine'){for(i=0;i<9;i++)h+='<i style="left:'+(R(i,7)*92).toFixed(1)+'%;top:'+(R(i,8)*92).toFixed(1)+'%;--z:'+(10+Math.round(R(i,9)*16))+'px;--d:'+(R(i,10)*3).toFixed(2)+'s"></i>'}
+  else if(t==='confetti'){var cols=['#fff','#fde68a','#67e8f9','#f0abfc','#86efac'];for(i=0;i<30;i++)h+='<i style="left:'+(R(i,11)*100).toFixed(1)+'%;background:'+cols[i%5]+';--w:'+(6+Math.round(R(i,12)*8))+'px;--d:'+(R(i,13)*5).toFixed(2)+'s;--t:'+(5+R(i,14)*5).toFixed(2)+'s"></i>'}
+  else if(t==='orbit'){for(i=0;i<3;i++)h+='<i style="--s:'+(200+i*140)+'px;--t:'+(14+i*8)+'s"><b></b></i>'}
+  else if(t==='blobs'){h='<i></i><i></i><i></i>'}
+  return '<div class="rp-d d-'+t+'">'+h+'</div>';
+}
+function decoFor(h){
+  var m=[['That is the Replay','confetti'],['Davner Replay</p>','rings'],['Total playtime','pulse'],['The library','dots'],['Number one game','rays'],['His top 5','bars'],['Lately','wave'],['Favourite genre','blobs'],['Achievements','shine'],['When he plays','stars'],['Where he plays','grid'],['The account','orbit'],['His gamer type','rays']];
+  for(var i=0;i<m.length;i++)if(h.indexOf(m[i][0])>-1)return deco(m[i][1]);
+  return '';
+}
 function slides(d){
   var L=d.library,top=d.top||[],out=[],h=L.total_hours,per=persona(d);
   function S(g,html,bg){out.push({g:g,h:html,bg:bg})}
@@ -216,6 +234,7 @@ function slides(d){
   S(['#86198f','#6d28d9','#f0abfc'],A(0,'p','rp-k','His gamer type')+A(1,'div','rp-big sm',per[0])+A(2,'p','rp-p',esc(per[1])));
   var stats=[[fmt(h),'Hours'],[fmt(L.count),'Games'],[d.level!=null?fmt(d.level):'-','Level'],[X&&X.total?fmt(X.unlocked):'-','Achievements']];
   S(['#4c1d95','#1e3a8a','#22d3ee'],A(0,'p','rp-k','That is the Replay')+A(1,'h3','rp-t',per[0])+'<div class="a rp-sum" style="--i:2">'+stats.map(function(s){return '<div><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'}).join('')+'</div>'+A(3,'p','rp-p',top[0]?'Top game: '+esc(top[0].name)+' ('+fmt(top[0].hours)+' hours)':'')+'<div class="a rp-btns" style="--i:4"><button type="button" data-act="dl">Download card</button><button type="button" data-act="again" class="ghost">Replay again</button></div>');
+  out.forEach(function(s){s.d=decoFor(s.h)});
   return out;
 }
 
@@ -252,14 +271,14 @@ function go(i){
 }
 function show(d){
   data=d;var s=slides(d);count=s.length;
-  stage.innerHTML=s.map(function(x){return '<section class="rp-slide'+(x.bg?' hasbg':'')+'" style="--g1:'+x.g[0]+';--g2:'+x.g[1]+';--g3:'+x.g[2]+'">'+(x.bg?'<div class="rp-bg" style="background-image:url('+esc(x.bg)+')"></div><div class="rp-ov"></div>':'')+x.h+'</section>'}).join('');
+  stage.innerHTML=s.map(function(x){return '<section class="rp-slide'+(x.bg?' hasbg':'')+'" style="--g1:'+x.g[0]+';--g2:'+x.g[1]+';--g3:'+x.g[2]+'">'+(x.bg?'<div class="rp-bg" style="background-image:url('+esc(x.bg)+')"></div><div class="rp-ov"></div>':'')+(x.d||'')+'<div class="rp-grain"></div>'+x.h+'</section>'}).join('');
   bars.innerHTML=s.map(function(){return '<i><b></b></i>'}).join('');
   go(0);
 }
 function msg(t,sub){stage.innerHTML='<section class="rp-slide on" style="--g1:#1e1b4b;--g2:#312e81;--g3:#818cf8"><h3 class="rp-t">'+t+'</h3><p class="rp-p">'+(sub||'')+'</p></section>';bars.innerHTML=''}
 function build(){
   root=document.createElement('div');root.className='rp';
-  root.innerHTML='<div class="rp-frame"><div class="rp-bars"></div><button class="rp-x" type="button" aria-label="Close">&times;</button><div class="rp-stage"></div><button class="rp-zone rp-prev" type="button" aria-label="Previous"></button><button class="rp-zone rp-next" type="button" aria-label="Next"></button></div>';
+  root.innerHTML='<div class="rp-frame"><div class="rp-bars"></div><button class="rp-x" type="button" aria-label="Close">&times;</button><div class="rp-stage"></div><div class="rp-brand">Davner Replay · Denver House</div><button class="rp-zone rp-prev" type="button" aria-label="Previous"></button><button class="rp-zone rp-next" type="button" aria-label="Next"></button></div>';
   document.body.appendChild(root);stage=root.querySelector('.rp-stage');bars=root.querySelector('.rp-bars');
   root.querySelector('.rp-x').onclick=close;
   root.addEventListener('click',function(e){if(e.target===root)close();var a=e.target.getAttribute&&e.target.getAttribute('data-act');if(a==='dl')card();if(a==='again')go(0)});

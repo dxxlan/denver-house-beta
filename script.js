@@ -25,6 +25,29 @@ if(lb){
   lb.addEventListener('click',e=>{if(e.target===lb)close()});
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 }
+// Easter egg: Davner and the shorts. Triggers: type "shorts" anywhere, tap the (c) line in the footer 5 times, or say "shorts" to Davner AI.
+function shortsEgg(){
+  if($('.egg'))return;
+  var svg='<svg viewBox="0 0 360 290" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g class="bod"><circle cx="180" cy="66" r="30" fill="#0b0e1d"/><circle cx="169" cy="58" r="3.2" fill="#fff" stroke="none"/><circle cx="191" cy="58" r="3.2" fill="#fff" stroke="none"/><path d="M162 75Q172 67 180 73Q188 67 198 75Q188 82 180 78Q172 82 162 75Z" fill="#fff" stroke="none"/><path d="M168 86Q180 93 193 84" stroke-width="4"/><path d="M180 96V190"/><path class="leg1" d="M180 190L148 262"/><path class="leg2" d="M180 190L214 262"/><path d="M180 122L238 156"/><g class="arm"><path d="M180 122L118 86"/><g class="sh"><path d="M90 90H146L150 136H124L118 112L112 136H86Z" fill="#000824" stroke-width="5"/><path d="M90 98H146" stroke-width="4"/></g><circle cx="118" cy="86" r="6" fill="#fff" stroke="none"/></g></g></svg>';
+  var e=document.createElement('div');e.className='egg';
+  e.innerHTML='<div class="egg-box"><div class="egg-b"><span></span></div>'+svg+'</div>';
+  document.body.appendChild(e);
+  var sp=e.querySelector('.egg-b span'),msg='you aint getting your shorts back, Larpwin',i=0;
+  setTimeout(function(){var iv=setInterval(function(){sp.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(iv)},38)},1500);
+  var k=function(ev){if(ev.key==='Escape')done()};
+  var done=function(){removeEventListener('keydown',k);e.classList.add('out');setTimeout(function(){e.remove()},400)};
+  e.addEventListener('click',done);addEventListener('keydown',k);setTimeout(done,12000);
+}
+(function(){
+  var buf='';
+  addEventListener('keydown',function(e){
+    var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+    if(!e.key||e.key.length!==1)return;
+    buf=(buf+e.key).slice(-6).toLowerCase();if(buf==='shorts')shortsEgg();
+  });
+  var f=$('footer .wrap span'),n=0,tm;
+  if(f)f.addEventListener('click',function(){n++;clearTimeout(tm);tm=setTimeout(function(){n=0},2500);if(n>=5){n=0;shortsEgg()}});
+})();
 // Davner AI chat
 // Add or edit dolphin facts here:
 const DOLPHIN_FACTS=[
@@ -72,6 +95,7 @@ try{
   let lastErr='';
   const ask=async txt=>{
     lastErr='';
+    if(/\bshorts?\b/i.test(txt)){setTimeout(shortsEgg,500);return 'you aint getting your shorts back, Larpwin'}
     if(!live){setG(false);lastErr='No Worker URL found in script.js (AI_URL still says PASTE or does not start with https://).';return reply(txt)}
     try{
       const hist=st.m.filter(x=>x.t).slice(-8).map(x=>({role:x.me?'user':'model',text:x.t}));
