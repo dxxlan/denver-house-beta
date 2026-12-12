@@ -156,7 +156,7 @@ fetch(base+'/steam/more').then(function(r){return r.json()}).then(renderMore).ca
 </script>
 
 <script>
-// Davner Replay: a Spotify-Wrapped style story built from his Steam data (from your Worker /steam/replay)
+// Davner Replay
 (function(){
 var btn=document.getElementById('rpOpen');if(!btn)return;
 var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
@@ -184,7 +184,7 @@ function persona(d){
 function slides(d){
   var L=d.library,top=d.top||[],out=[],h=L.total_hours,per=persona(d);
   function S(g,html,bg){out.push({g:g,h:html,bg:bg})}
-  S(['#5b21b6','#1d4ed8','#22d3ee'],A(0,'div','rp-av',d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'D')+A(1,'p','rp-k','Davner Replay')+A(2,'h3','rp-t','Every hour. Every game. No excuses.')+A(3,'p','rp-p','Tap to see what '+esc(d.name||'Davner')+' has really been doing on Steam.'));
+  S(['#5b21b6','#1d4ed8','#22d3ee'],A(0,'div','rp-av',d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'D')+A(1,'p','rp-k','Davner Replay')+A(2,'h3','rp-t','Every hour. Every game.')+A(3,'p','rp-p','Tap to see what Davner has really been doing on Steam.'));
   S(['#0891b2','#1e40af','#67e8f9'],A(0,'p','rp-k','Total playtime')+A(1,'div','rp-big',CNT(h))+A(2,'p','rp-t','hours on Steam')+A(3,'p','rp-p','That is '+fmt(Math.round(h/24))+' full days. About '+fmt(Math.round(h/40))+' work weeks. Or '+fmt(Math.round(h/3.2))+' times watching Titanic.'));
   var pc=L.count?Math.round(L.unplayed/L.count*100):0;
   S(['#be185d','#6d28d9','#f9a8d4'],A(0,'p','rp-k','The library')+A(1,'div','rp-big',CNT(L.count))+A(2,'p','rp-t','games owned')+A(3,'p','rp-p',fmt(L.unplayed)+' of them ('+pc+'%) have never been played.'+(L.value_usd?' All of it is worth about $'+fmt(L.value_usd)+' at full price.':'')));
@@ -204,7 +204,7 @@ function slides(d){
   if(X&&X.hours&&sum(X.hours)>=5){
     var H=X.hours,mh=Math.max.apply(null,H),pk=H.indexOf(mh),bd=X.days.indexOf(Math.max.apply(null,X.days));
     var tag=pk<5?'The Night Owl':pk<9?'The Early Bird':pk<18?'The Daytime Grinder':'The Evening Regular';
-    S(['#0f172a','#312e81','#a78bfa'],A(0,'p','rp-k','When he plays')+A(1,'h3','rp-t',tag)+A(2,'div','rp-big sm',hour12(pk))+'<div class="a rp-hist" style="--i:3">'+H.map(function(v,i){return '<i class="'+(i===pk?'pk':'')+'" style="--h:'+Math.max(5,Math.round(v/mh*100))+'%;--k:'+i+'"></i>'}).join('')+'</div>'+A(4,'p','rp-p','Busiest day: '+DAYS[bd]+'. Worked out from when his achievements unlocked (Sri Lanka time).'));
+    S(['#0f172a','#312e81','#a78bfa'],A(0,'p','rp-k','When he plays')+A(1,'h3','rp-t',tag)+A(2,'div','rp-big sm',hour12(pk))+'<div class="a rp-hist" style="--i:3">'+H.map(function(v,i){return '<i class="'+(i===pk?'pk':'')+'" style="--h:'+Math.max(5,Math.round(v/mh*100))+'%;--k:'+i+'"></i>'}).join('')+'</div>'+A(4,'p','rp-p','Busiest day: '+DAYS[bd]+'. Worked out from when his achievements unlocked.'));
   }
   var P=L.platforms||{},other=(P.linux||0)+(P.mac||0)+(P.deck||0);
   if(other>0){var pl=[['Windows',P.windows],['Steam Deck',P.deck],['Linux',P.linux],['Mac',P.mac]].filter(function(x){return x[1]>0}),pm=pl[0][1];
