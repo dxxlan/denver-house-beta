@@ -33,7 +33,7 @@ function shortsEgg(){
   e.innerHTML='<div class="egg-box"><div class="egg-b"><span></span></div>'+svg+'</div>';
   document.body.appendChild(e);
   var sp=e.querySelector('.egg-b span'),msg='you aint getting your shorts back, Larpwin',i=0;
-  setTimeout(function(){var iv=setInterval(function(){sp.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(iv)},38)},1500);
+  setTimeout(function(){var iv=setInterval(function(){sp.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(iv)},14)},650);
   var k=function(ev){if(ev.key==='Escape')done()};
   var done=function(){removeEventListener('keydown',k);e.classList.add('out');setTimeout(function(){e.remove()},400)};
   e.addEventListener('click',done);addEventListener('keydown',k);setTimeout(done,12000);

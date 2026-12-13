@@ -412,10 +412,10 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:.88rem}footer .wrap{displ
 .egg.out{animation:eggout .4s forwards}
 @keyframes eggout{from{opacity:1}to{opacity:0}}
 .egg-box{width:min(440px,92vw);text-align:center}
-.egg-b{position:relative;display:inline-block;max-width:92%;min-height:3.2em;background:#fff;color:#111;font-weight:800;font-size:1.15rem;line-height:1.35;padding:16px 20px;border-radius:20px;margin-bottom:26px;opacity:0;transform:scale(.7);animation:eggpop .5s var(--ease) 1.3s forwards}
+.egg-b{position:relative;display:inline-block;max-width:92%;min-height:3.2em;background:#fff;color:#111;font-weight:800;font-size:1.15rem;line-height:1.35;padding:16px 20px;border-radius:20px;margin-bottom:26px;opacity:0;transform:scale(.7);animation:eggpop .5s var(--ease) .45s forwards}
 .egg-b:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
 @keyframes eggpop{to{opacity:1;transform:none}}
-.egg svg{display:block;width:min(340px,80vw);height:auto;margin:0 auto;overflow:visible;animation:eggwalk 1.3s var(--ease) both}
+.egg svg{display:block;width:min(340px,80vw);height:auto;margin:0 auto;overflow:visible;animation:eggwalk .8s var(--ease) both}
 @keyframes eggwalk{from{transform:translateX(130%)}to{transform:none}}
 .egg .bod{animation:eggbob .35s ease-in-out infinite alternate}
 @keyframes eggbob{to{transform:translateY(-4px)}}

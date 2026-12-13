@@ -195,7 +195,8 @@ function deco(t){
   return '<div class="rp-d d-'+t+'">'+h+'</div>';
 }
 function decoFor(h){
-  var m=[['That is the Replay','confetti'],['Davner Replay</p>','rings'],['Total playtime','pulse'],['The library','dots'],['Number one game','rays'],['His top 5','bars'],['Lately','wave'],['Favourite genre','blobs'],['Achievements','shine'],['When he plays','stars'],['Where he plays','grid'],['The account','orbit'],['His gamer type','rays']];
+  if(h.indexOf('That is the Replay')>-1)return '';
+  var m=[['Davner Replay</p>','rings'],['Total playtime','pulse'],['The library','dots'],['His top 5','bars'],['Lately','wave'],['Favourite genre','blobs'],['Achievements','shine'],['When he plays','stars'],['Where he plays','grid'],['The account','orbit'],['His gamer type','rays']];
   for(var i=0;i<m.length;i++)if(h.indexOf(m[i][0])>-1)return deco(m[i][1]);
   return '';
 }
