@@ -29,6 +29,10 @@
 <div class="gcol" id="recent"><div class="eye rv">Recently played</div><h2 class="rv">Last 2 weeks.</h2><p class="topsum rv" id="recsum"></p><div class="tg" id="rg"></div></div>
 <div class="gcol"><div class="eye rv">Most played</div><h2 class="rv">Top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div>
 </div></div></section>
+<section id="challenge" style="padding-top:20px"><div class="wrap"><div class="eye rv">Head to head</div><h2 class="rv">Challenge Davner.</h2>
+<p class="topsum rv">Paste your Steam profile link or ID and see who has more hours, games and levels. Your profile and game details need to be public.</p>
+<form class="chform rv d1" id="chForm"><input id="chIn" placeholder="steamcommunity.com/id/yourname or your 17-digit ID" required autocomplete="off" maxlength="200"><button class="btn" type="submit" id="chBtn">Challenge</button></form>
+<div class="chnote" id="chNote" role="status"></div><div class="vs" id="vs"></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="eye rv">How it works</div><div class="steps">
 <div class="step rv"><i>01</i><h3>Pick a game</h3><p>Choose from the list in the form below.</p></div>
 <div class="step rv d1"><i>02</i><h3>Choose your hours</h3><p>From 1 hour to 5 or more.</p></div>
@@ -60,7 +64,7 @@
 <label>Additional comments<textarea name="message" rows="4"></textarea></label>
 <button class="btn" type="submit" id="gbtn">Request session</button><div class="gnote" id="gnote" role="alert"></div></form>
 <div class="gdone" id="gdone"><h3>Session requested</h3><p>Davner will not pull up. Please do not call him.</p></div></div></div></section>
-<footer><div class="wrap"><span>© Denver House. All rights reserved.</span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
+<footer><div class="wrap"><span>© Denver House. All rights reserved. <a class="adm" href="admin.html" aria-label="Admin">Admin</a></span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // Paste your NEW gaming template ID between the quotes below:
@@ -76,10 +80,10 @@ const f=gform.elements,game=f.game.value.trim().toLowerCase();
 gnote.textContent='';void gnote.offsetWidth;
 if(game==='roblox (his fav game)'){gnote.textContent="Session not requested. Go fuck yourself.";return} // blocked: nothing is sent, not even to EmailJS
 gbtn.disabled=true;gbtn.textContent='Sending...';
-try{await emailjs.send(SERVICE_ID,GAMING_TEMPLATE_ID,{name:f.name.value,email:f.email.value,game:f.game.value,hours:f.hours.value,date:f.date.value,message:f.message.value||'(none)'});
+try{var code=dhCode('G');await emailjs.send(SERVICE_ID,GAMING_TEMPLATE_ID,{name:f.name.value,email:f.email.value,game:f.game.value,hours:f.hours.value,date:f.date.value,message:f.message.value||'(none)',code:code});
 if(game==='warframe'){gdone.querySelector('h3').textContent='Session requested you larper';gdone.querySelector('p').style.display='none'}
 else if(window.DG&&window.DG.game){gdone.querySelector('p').textContent='Davner is in '+window.DG.game+' right now, so he definitely will not pull up. Please do not call him.'} // tie-in with his live Steam status
-gform.style.display='none';gdone.style.display='block'}
+gform.style.display='none';gdone.insertAdjacentHTML('beforeend','<div class="trk"><span>Your tracking code: <b>'+code+'</b></span><a class="btn o" href="track.html?c='+code+'">Track my request</a></div>');dhLog({code:code,type:'G',item:f.game.value,when:f.date.value+' · '+f.hours.value+'h',name:f.name.value.split(' ')[0]});gdone.style.display='block'}
 catch(err){gbtn.disabled=false;gbtn.textContent='Request session';alert('Could not send. Check the EmailJS keys in gaming.html.')}});
 </script>
 <script src="script.js"></script>
@@ -305,6 +309,41 @@ function open(){
   }).catch(function(){msg('Could not load the Replay.','Try again in a moment.')});
 }
 btn.addEventListener('click',open);
+})();
+</script>
+
+<script>
+// Challenge Davner: compares a visitor's Steam profile with his (data from your Worker /steam/challenge)
+(function(){
+var form=document.getElementById('chForm');if(!form)return;
+var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var inp=document.getElementById('chIn'),btn=document.getElementById('chBtn'),note=document.getElementById('chNote'),out=document.getElementById('vs');
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var CATS=[['Total hours','hours',0],['Games owned','games',0],['Steam level','level',0],['Last 2 weeks (hours)','recent_hours',1],['Years on Steam','years',1],['Top game (hours)','top',0]];
+var val=function(p,k){return k==='top'?(p.top?p.top.hours:0):(p[k]||0)};
+var pic=function(p){return p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'<span class="ph"></span>'};
+function count(el){var v=+el.dataset.v,d=+el.dataset.d||0,t0=null;function s(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=(v*e).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)}
+function render(j){
+  var y=j.you,d=j.davner,yw=0,dw=0,rows='';
+  CATS.forEach(function(c){
+    var a=val(y,c[1]),b=val(d,c[1]),m=Math.max(a,b,1),aw=a>b,bw=b>a;if(aw)yw++;if(bw)dw++;
+    rows+='<div class="vsrow"><div class="lbl">'+c[0]+'</div><div class="vsbars"><div class="vsb'+(aw?' win':'')+'"><b data-v="'+a+'" data-d="'+c[2]+'">0</b><div class="bar2"><i style="--w:'+Math.max(3,Math.round(a/m*100))+'%"></i></div></div><div class="vsb r'+(bw?' win':'')+'"><b data-v="'+b+'" data-d="'+c[2]+'">0</b><div class="bar2"><i style="--w:'+Math.max(3,Math.round(b/m*100))+'%"></i></div></div></div></div>';
+  });
+  var v=dw>yw?(dw-yw>=4?['Davner wins '+dw+' to '+yw,'Total demolition. Consider deleting your account.']:['Davner wins '+dw+' to '+yw,'You have been outplayed by a man who is, statistically, asleep.']):yw>dw?['You win '+yw+' to '+dw,'This has to be a mistake. Please recount.']:['A draw, '+yw+' all','Both of you should go outside. Briefly.'];
+  out.innerHTML='<div class="vshead"><div class="vsp">'+pic(y)+'<div><b>'+esc(y.name)+'</b><small>You</small></div></div><div class="vsx">VS</div><div class="vsp r">'+pic(d)+'<div><b>'+esc(d.name)+'</b><small>Davner</small></div></div></div>'+rows+'<div class="vsscore"><div class="big">'+esc(v[0])+'</div><p>'+esc(v[1])+'</p></div>';
+  out.className='vs on';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){out.classList.add('go');out.querySelectorAll('b[data-v]').forEach(count)})});
+}
+var MSG={not_found:"Couldn't find that profile. Try the full profile link or your 17-digit Steam ID.",private:"That profile is private. Set your profile and game details to public in Steam's privacy settings.",rate:'Too many challenges. Wait a minute and try again.',self:"That is Davner's own profile. Challenge someone else.",davner_private:"Davner's profile is private right now, so there is nothing to beat.",steam_not_set_up:'Steam is not set up in the Worker yet.'};
+form.addEventListener('submit',function(e){
+  e.preventDefault();note.textContent='';out.className='vs';
+  if(!base){note.textContent='The website is not connected to your Worker.';return}
+  btn.disabled=true;btn.textContent='Fighting...';
+  fetch(base+'/steam/challenge?q='+encodeURIComponent(inp.value.trim())).then(function(r){return r.json()}).then(function(j){
+    if(j.error){note.textContent=MSG[j.error]||'Something went wrong. Try again.';return}
+    render(j);
+  }).catch(function(){note.textContent='Could not reach the Worker. Try again.'}).then(function(){btn.disabled=false;btn.textContent='Challenge'});
+});
 })();
 </script>
 </body></html>

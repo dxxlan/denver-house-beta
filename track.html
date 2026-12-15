@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your request – Denver House</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show')},2500)</script>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html">Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
+<header class="top"><div class="wrap"><h1 class="rv">Track your request</h1><p class="rv d1">Enter the code from your confirmation to see exactly where it is. Spoiler: pending.</p></div></header>
+<section style="padding-top:30px"><div class="wrap"><form class="trform rv" id="trForm"><input id="trIn" placeholder="DH-R-XXXXX-X" maxlength="24" autocomplete="off" required><button class="btn" type="submit">Track</button></form><div id="trOut"></div></div></section>
+<footer><div class="wrap"><span>© Denver House. All rights reserved. <a class="adm" href="admin.html" aria-label="Admin">Admin</a></span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
+<script src="script.js"></script>
+<script>
+// Request tracker: the code holds the time of the request, and the stages unlock as time passes
+(function(){
+var out=document.getElementById('trOut'),form=document.getElementById('trForm'),inp=document.getElementById('trIn');
+var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var R=[[0,'Request received','It left the website in one piece.'],[1,'Email sent to Davner','Delivered to an inbox he checks never.'],[10,'Davner has seen it','He read it and said "later".'],[60,'Davner is "getting ready"','This has been going on since 2019.'],[240,'Davner fell asleep','Please do not call him.'],[720,'Davner is gaming','Priorities.'],[1440,'Request lost in the sofa','A search party has been sent. It also got lost.'],[4320,'Pending... forever','This is the final status. It was always going to be.']];
+var G=[[0,'Session request received','Your game time is in the system.'],[1,'Davner has been told','He nodded without listening.'],[10,'Davner is "just finishing a match"','It is a long match.'],[60,'Davner is in a lobby','Searching for a game. Still.'],[240,'Davner rage quit','Not at you. Probably.'],[720,'Davner is asleep','His ping was 100+ ms anyway.'],[1440,'Davner will not pull up','He never said he would.'],[4320,'Pending... forever','This is the final status. It was always going to be.']];
+var timer=null,live='';
+function ago(m){if(m<1)return 'just now';if(m<60)return Math.round(m)+' minute'+(Math.round(m)===1?'':'s')+' ago';if(m<1440)return Math.round(m/60)+' hours ago';return Math.round(m/1440)+' days ago'}
+function eta(m){return m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' days'}
+function draw(code,p){
+  var em=Math.max(0,(Date.now()-p.ts)/60000),S=p.type==='G'?G:R,cur=0;
+  S.forEach(function(s,i){if(em>=s[0])cur=i});
+  var pct=Math.min(87,Math.round(87*(1-Math.exp(-em/500))));
+  var items=S.map(function(s,i){var cls=i<cur?'done':i===cur?'cur':'';return '<li class="'+cls+'"><i>'+(i<cur?'✓':i===cur?'●':'')+'</i><b>'+esc(s[1])+'</b><small>'+(i>cur?'Expected in about '+eta(s[0]-em):esc(s[2]))+'</small></li>'}).join('');
+  out.innerHTML='<div class="trcard"><div class="trtop"><div><div class="trpill">'+(p.type==='G'?'Gaming session':'Room booking')+'</div><div class="trcode">'+esc(code)+'</div></div><small style="color:var(--mute);font-weight:600">Sent '+ago(em)+' · '+esc(new Date(p.ts).toLocaleString())+'</small></div><div class="trprog"><i style="--w:'+pct+'%"></i></div><small style="color:var(--mute);font-weight:700">Progress: '+pct+'% (stuck)</small><div class="trlive" id="trLive">'+esc(live||'Checking where Davner is...')+'</div><ul class="tl">'+items+'</ul><p style="margin:22px 0 0;color:var(--mute);font-weight:600">Estimated response time: never.</p></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var b=out.querySelector('.trprog i');if(b)b.style.width=b.style.getPropertyValue('--w')})});
+}
+function steam(){
+  if(!base)return;
+  fetch(base+'/steam').then(function(r){return r.json()}).then(function(j){
+    if(j.error||!j.visible)return;
+    live=j.game?'Right now Davner is playing '+j.game+'. Your request is queued behind that.':j.state===0?'Davner is asleep. Your request is queued behind his sleep schedule.':'Davner is online, but has not opened his email.';
+    var el=document.getElementById('trLive');if(el)el.textContent=live;
+  }).catch(function(){});
+}
+function track(c){
+  clearInterval(timer);var p=dhParse(c);
+  if(!p){out.innerHTML='<div class="trcard"><b>That code does not look right.</b><p style="color:var(--mute);margin-top:8px">Check it and try again. It looks like DH-R-XXXXX-X.</p></div>';return}
+  var code=String(c).trim().toUpperCase();draw(code,p);steam();timer=setInterval(function(){draw(code,p)},30000);
+  try{history.replaceState(null,'','track.html?c='+encodeURIComponent(code))}catch(e){}
+}
+form.addEventListener('submit',function(e){e.preventDefault();track(inp.value)});
+var q=new URLSearchParams(location.search).get('c');if(q){inp.value=q;track(q)}
+})();
+</script>
+</body></html>

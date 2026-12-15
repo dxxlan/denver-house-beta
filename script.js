@@ -3,6 +3,11 @@ window.__ok=true;
 const AI_DEBUG=true; // shows a red debug line in the chat when the AI fails. Set to false when everything works.
 const AI_URL="https://davner-ai.declanwambeek123.workers.dev";
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+// Booking tracking codes: the code carries the time it was made, so track.html needs no database.
+function dhChk(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%36;return h.toString(36).toUpperCase()}
+function dhCode(type){var m=Math.floor(Date.now()/60000).toString(36).toUpperCase();return 'DH-'+type+'-'+m+'-'+dhChk(type+m)}
+function dhParse(c){var m=/^DH-([RG])-([0-9A-Z]{4,7})-([0-9A-Z])$/.exec(String(c||'').trim().toUpperCase());if(!m||dhChk(m[1]+m[2])!==m[3])return null;return {type:m[1],ts:parseInt(m[2],36)*60000}}
+function dhLog(o){try{if(typeof AI_URL!=='string'||AI_URL.indexOf('https://')!==0)return;fetch(AI_URL.replace(/\/$/,'')+'/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
 $$('.lg img').forEach(i=>{if(i.complete&&i.naturalWidth)i.parentNode.classList.add('has')});
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
@@ -33,7 +38,7 @@ function shortsEgg(){
   e.innerHTML='<div class="egg-box"><div class="egg-b"><span></span></div>'+svg+'</div>';
   document.body.appendChild(e);
   var sp=e.querySelector('.egg-b span'),msg='you aint getting your shorts back, Larpwin',i=0;
-  setTimeout(function(){var iv=setInterval(function(){sp.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(iv)},14)},650);
+  setTimeout(function(){var iv=setInterval(function(){sp.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(iv)},38)},1500);
   var k=function(ev){if(ev.key==='Escape')done()};
   var done=function(){removeEventListener('keydown',k);e.classList.add('out');setTimeout(function(){e.remove()},400)};
   e.addEventListener('click',done);addEventListener('keydown',k);setTimeout(done,12000);

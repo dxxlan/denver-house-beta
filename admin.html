@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Denver House</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show')},2500)</script>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html">Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
+<header class="top"><div class="wrap"><h1 class="rv">Admin</h1><p class="rv d1" id="aSub">Private dashboard for Denver House.</p></div></header>
+<section style="padding-top:30px"><div class="wrap"><div class="fcard agate rv" id="aGate"><form id="aForm"><label>Admin key<input type="password" id="aKey" autocomplete="current-password" required></label><button class="btn" type="submit">Unlock</button><div class="rnote" id="aNote" role="status"></div></form></div><div id="aDash"></div></div></section>
+<footer><div class="wrap"><span>© Denver House. All rights reserved. <a class="adm" href="admin.html" aria-label="Admin">Admin</a></span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
+<script src="script.js"></script>
+<script>
+// Admin dashboard: needs your ADMIN_KEY. Everything comes from the Worker /admin/summary.
+(function(){
+var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var gate=document.getElementById('aGate'),dash=document.getElementById('aDash'),note=document.getElementById('aNote'),key=sessionStorage.getItem('dh-admin')||'';
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var when=function(t){return new Date(t).toLocaleString()};
+function api(path,opt){opt=opt||{};opt.headers={'X-Admin-Key':key,'Content-Type':'application/json'};return fetch(base+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Request failed');return j})})}
+function act(a,extra){return api('/admin/action',{method:'POST',body:JSON.stringify(Object.assign({action:a},extra||{}))}).then(load)}
+function card(title,btns){var c=el('div','acard'),h=el('div','ahead');h.appendChild(el('h3',null,title));var w=el('div');(btns||[]).forEach(function(b){w.appendChild(b)});h.appendChild(w);c.appendChild(h);return c}
+function btn(t,fn,red){var b=el('button','abtn'+(red?' red':''),t);b.type='button';b.onclick=fn;return b}
+function stat(n,l){var s=el('div','astat');var b=el('b',String(n).length>10?'sm':null,n);s.appendChild(b);s.appendChild(el('small',null,l));return s}
+function render(d){
+  dash.innerHTML='';
+  var g=el('div','agrid');
+  g.appendChild(stat(d.reviews.length,'Guest reviews'));g.appendChild(stat(d.rate.n,'Rating votes'));g.appendChild(stat(d.chat.length,'AI messages (30 days)'));g.appendChild(stat(d.bookings.length,'Booking requests'));g.appendChild(stat(d.stats.challenges||0,'Challenges run'));
+  var st=d.steam?(d.steam.visible?(d.steam.game?'Playing '+d.steam.game:['Offline','Online','Busy','Away','Snoozing'][d.steam.state]||'Online'):'Private'):'Not set up';
+  g.appendChild(stat(st,'Davner on Steam'));dash.appendChild(g);
+
+  var c1=card('Davner AI log',[btn('Clear log',function(){if(confirm('Clear the whole AI log?'))act('clear_chat')},true)]);
+  var l1=el('div','alist');if(!d.chat.length)l1.appendChild(el('p','aempty','No messages yet.'));
+  d.chat.forEach(function(m){var r=el('div','arow');r.appendChild(el('div','t',when(m.t)+(m.p?' · '+m.p+' page':'')));r.appendChild(el('div','q',m.q));r.appendChild(el('div','a','Davner AI: '+m.a));l1.appendChild(r)});c1.appendChild(l1);dash.appendChild(c1);
+
+  var c2=card('Booking requests',[btn('Clear list',function(){if(confirm('Clear the booking list?'))act('clear_bookings')},true)]);
+  var l2=el('div','alist');if(!d.bookings.length)l2.appendChild(el('p','aempty','No requests logged yet. Only the first name, item and dates are saved, never an email or phone.'));
+  d.bookings.forEach(function(m){var r=el('div','arow');r.appendChild(el('div','t',when(m.t)+' · '+m.code));r.appendChild(el('div','q',(m.type==='G'?'Gaming: ':'Room: ')+m.item));r.appendChild(el('div','a',m.when+(m.name?' · '+m.name:'')));l2.appendChild(r)});c2.appendChild(l2);dash.appendChild(c2);
+
+  var c3=card('Guest reviews');var l3=el('div','alist');if(!d.reviews.length)l3.appendChild(el('p','aempty','No posted reviews.'));
+  d.reviews.forEach(function(m){var r=el('div','arow');r.appendChild(el('div','t',when(m.ts)+' · '+m.rating+'/5'));r.appendChild(el('div','q',m.name));r.appendChild(el('div','a',m.text));r.appendChild(btn('Delete',function(){if(confirm('Delete this review?'))act('delete_review',{id:m.id})},true));l3.appendChild(r)});c3.appendChild(l3);dash.appendChild(c3);
+
+  var c4=card('Davner ratings',[btn('Reset votes',function(){if(confirm('Reset all rating votes?'))act('reset_ratings')},true)]);
+  var names={skill:'Gaming skill',punctual:'Pulling up on time',host:'Hosting',sofa:'Sofa comfort'};
+  if(!d.rate.n)c4.appendChild(el('p','aempty','No votes yet.'));
+  Object.keys(names).forEach(function(k){if(d.rate.avg[k]==null)return;var r=el('div','arow');r.appendChild(el('div','q',names[k]+': '+d.rate.avg[k]+'/10'));var b=el('div','rbar'),i=el('i');i.style.width=d.rate.avg[k]*10+'%';b.appendChild(i);r.appendChild(b);c4.appendChild(r)});
+  dash.appendChild(c4);
+
+  var c5=card('Tools');
+  var row=el('div','arow');row.appendChild(btn('Refresh the Replay data',function(){act('refresh_replay').then(function(){alert('Done. The next Replay opens with fresh Steam data.')})}));row.appendChild(el('div','a','The Replay is saved for 6 hours. This clears that so it rebuilds.'));c5.appendChild(row);
+  var row2=el('div','arow');row2.appendChild(btn('Reload this page',load));row2.appendChild(btn('Lock',function(){sessionStorage.removeItem('dh-admin');key='';dash.innerHTML='';gate.style.display='';document.getElementById('aSub').textContent='Private dashboard for Denver House.'}));c5.appendChild(row2);
+  dash.appendChild(c5);
+  document.getElementById('aSub').textContent='Unlocked. Last loaded '+new Date().toLocaleTimeString()+'.';
+}
+function load(){
+  if(!base){note.textContent='The website is not connected to your Worker.';return}
+  return api('/admin/summary').then(function(d){gate.style.display='none';render(d)}).catch(function(e){sessionStorage.removeItem('dh-admin');gate.style.display='';dash.innerHTML='';note.textContent=e.message||'Could not load.'});
+}
+document.getElementById('aForm').addEventListener('submit',function(e){e.preventDefault();key=document.getElementById('aKey').value;sessionStorage.setItem('dh-admin',key);note.textContent='';load()});
+if(key)load();
+})();
+</script>
+</body></html>
