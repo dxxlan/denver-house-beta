@@ -25,9 +25,6 @@
 <div class="gst rv"><small>Skill level</small><b>Debatable</b></div>
 <div class="gst rv d1"><small>Ping</small><b>100+ ms</b></div>
 <div class="gst rv d2"><small>Snacks</small><b>Not included</b></div></div></div></section>
-<section id="music" style="padding-top:20px;display:none"><div class="wrap"><div class="eye rv">Now listening</div><h2 class="rv">What's playing.</h2>
-<p class="topsum rv">Davner doesn't use Cider, so this is my music instead.</p>
-<div class="music rv d1" id="mCard"><div class="mart"><img id="mArt" alt=""></div><div class="minfo"><div class="mtag"><span class="meq"><i></i><i></i><i></i><i></i></span><span id="mState">Playing now</span></div><div class="mti" id="mTitle"></div><div class="mar" id="mArtist"></div><div class="mal" id="mAlbum"></div><div class="mbar" id="mBarW"><i id="mBar"></i></div><div class="mtime" id="mTime"><span id="mPos">0:00</span><span id="mDur">0:00</span></div></div></div></div></section>
 <section id="top" style="padding-top:20px;display:none"><div class="wrap"><div class="gcols" id="gcols">
 <div class="gcol" id="recent"><div class="eye rv">Recently played</div><h2 class="rv">Last 2 weeks.</h2><p class="topsum rv" id="recsum"></p><div class="tg" id="rg"></div></div>
 <div class="gcol"><div class="eye rv">Most played</div><h2 class="rv">Top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div>
@@ -350,23 +347,57 @@ form.addEventListener('submit',function(e){
 })();
 </script>
 
+
+<aside class="mw" id="mw" aria-label="Now listening" hidden>
+<button class="mw-x" id="mwMin" type="button" aria-label="Minimize">&minus;</button>
+<div class="mw-bg" id="mwBg"></div>
+<div class="mw-art"><img id="mwArt" alt=""></div>
+<div class="mw-info"><div class="mw-st"><span class="meq"><i></i><i></i><i></i><i></i></span><span id="mwState">Playing now</span></div><b id="mwTitle"></b><span id="mwArtist"></span></div>
+<p class="mw-note">Davner doesn't use Cider, so this is my music.</p>
+<div class="mw-bar"><i id="mwBar"></i></div>
+</aside>
+
 <script>
-// Now listening: shows the site owner's music through the Cider public link
+// Now listening: a small floating widget with the site owner's music (Cider public link). Updates every few seconds.
 (function(){
-var sec=document.getElementById('music');if(!sec)return;
+var mw=document.getElementById('mw');if(!mw)return;
 var ENDPOINT='https://exp-rise.cider.sh/api/v2/link/public/-6tDw5H_MI1tLfm9OH2xXQ';
 var root=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
-var state=null,viaWorker=false,$i=function(i){return document.getElementById(i)};
-function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+var state=null,viaWorker=false,lastKey='',$i=function(i){return document.getElementById(i)};
+var min=null;try{min=localStorage.getItem('dh-mw')}catch(e){}
+if(min===null)min=window.innerWidth<600?'1':'0';
+mw.classList.toggle('min',min==='1');
+function setMin(v){mw.classList.toggle('min',v);try{localStorage.setItem('dh-mw',v?'1':'0')}catch(e){}}
+$i('mwMin').addEventListener('click',function(e){e.stopPropagation();setMin(true)});
+mw.addEventListener('click',function(){if(mw.classList.contains('min'))setMin(false)});
+
+function get(u){
+  var sep=u.indexOf('?')>-1?'&':'?';
+  return fetch(u+sep+'_='+Date.now(),{cache:'no-store'}).then(function(r){if(r.ok)return r.json();return fetch(u,{cache:'no-store'}).then(function(r2){if(!r2.ok)throw 0;return r2.json()})});
+}
 function poll(){
-  if(document.hidden&&state)return;
   (viaWorker&&root?get(root+'/music'):get(ENDPOINT))
     .catch(function(){if(!viaWorker&&root){viaWorker=true;return get(root+'/music')}throw 0})
     .then(function(j){if(j&&!j.error){state=j;draw()}})
-    .catch(function(){if(!state)sec.style.display='none'});
+    .catch(function(){if(!state)mw.hidden=true});
 }
-function art(t){var u=t&&t.artwork&&t.artwork.url;return u?String(u).replace('{w}','600').replace('{h}','600').replace('{f}','jpg'):''}
-function mmss(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function art(t){var u=t&&t.artwork&&t.artwork.url;return u?String(u).replace('{w}','300').replace('{h}','300').replace('{f}','jpg'):''}
+function colours(url){
+  var im=new Image();im.crossOrigin='anonymous';
+  im.onload=function(){
+    try{
+      var c=document.createElement('canvas');c.width=c.height=24;var x=c.getContext('2d');x.drawImage(im,0,0,24,24);
+      var d=x.getImageData(0,0,24,24).data,bins={},i;
+      for(i=0;i<d.length;i+=4){var r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),s=mx?(mx-mn)/mx:0;if(mx<50||s<.2)continue;var k=(r>>5)+','+(g>>5)+','+(b>>5),o=bins[k]||(bins[k]={n:0,r:0,g:0,b:0,s:0});o.n++;o.r+=r;o.g+=g;o.b+=b;o.s+=s}
+      var arr=Object.keys(bins).map(function(k){return bins[k]}).sort(function(p,q){return q.n*(1+q.s/q.n)-p.n*(1+p.s/p.n)});
+      if(!arr.length)throw 0;
+      var col=function(o){return 'rgb('+Math.round(o.r/o.n)+','+Math.round(o.g/o.n)+','+Math.round(o.b/o.n)+')'};
+      mw.style.setProperty('--c1',col(arr[0]));mw.style.setProperty('--c2',col(arr[Math.min(1,arr.length-1)]));
+    }catch(e){mw.style.removeProperty('--c1');mw.style.removeProperty('--c2')}
+  };
+  im.onerror=function(){mw.style.removeProperty('--c1');mw.style.removeProperty('--c2')};
+  im.src=url;
+}
 function pos(){
   if(!state||state.status==='idle'||!state.playback)return 0;
   var p=state.playback,rate=p.rate==null?1:p.rate;
@@ -376,23 +407,27 @@ function pos(){
 }
 function draw(){
   var t=state.track||(state.lastPlayed&&state.lastPlayed.track);
-  if(!t||!t.title){sec.style.display='none';return}
-  sec.style.display='block';
-  var st=state.status,card=$i('mCard'),u=art(t);
-  $i('mTitle').textContent=t.title;$i('mArtist').textContent=t.artist||'';$i('mAlbum').textContent=(t.album&&t.album.title)||'';
-  $i('mState').textContent=st==='playing'?'Playing now':st==='paused'?'Paused':'Last played';
-  card.classList.toggle('paused',st!=='playing');
-  var img=$i('mArt');if(u&&img.getAttribute('src')!==u){img.src=u;card.style.setProperty('--art','url('+JSON.stringify(u)+')')}
-  var live=!!(state.playback&&state.playback.durationMs>0&&st!=='idle');
-  $i('mBarW').style.display=$i('mTime').style.display=live?'':'none';
+  if(!t||!t.title){mw.hidden=true;return}
+  mw.hidden=false;
+  var st=state.status,u=art(t),key=t.title+'|'+(t.artist||'');
+  $i('mwTitle').textContent=t.title;$i('mwArtist').textContent=t.artist||'';
+  $i('mwState').textContent=st==='playing'?'Playing now':st==='paused'?'Paused':'Last played';
+  mw.classList.toggle('paused',st!=='playing');
+  if(key!==lastKey){
+    lastKey=key;
+    if(u){$i('mwArt').src=u;mw.style.setProperty('--art','url('+JSON.stringify(u)+')');colours(u)}
+    mw.classList.remove('swap');void mw.offsetWidth;mw.classList.add('swap');
+  }
+  $i('mwBar').parentNode.style.display=(state.playback&&state.playback.durationMs>0&&st!=='idle')?'':'none';
   tick();
 }
 function tick(){
   if(!state||!state.playback||!(state.playback.durationMs>0)||state.status==='idle')return;
-  var p=pos(),d=state.playback.durationMs;
-  $i('mBar').style.width=(p/d*100)+'%';$i('mPos').textContent=mmss(p);$i('mDur').textContent=mmss(d);
+  $i('mwBar').style.width=(pos()/state.playback.durationMs*100)+'%';
 }
-poll();setInterval(poll,15000);setInterval(tick,500);
+poll();setInterval(poll,5000);setInterval(tick,500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+addEventListener('focus',poll);
 })();
 </script>
 </body></html>
