@@ -5,91 +5,127 @@
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show')},2500)</script>
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html" class=on>Reviews</a><a href="gaming.html">Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
-<header class="top"><div class="wrap"><h1 class="rv">Guest reviews</h1><p class="rv d1" id="rsum">4.8 ★ from 5 reviews</p></div></header>
-<section style="padding-top:30px"><div class="wrap"><div class="rvtop"><div class="fcard rv" style="max-width:none"><h3>Leave a review</h3>
-<form id="rForm" style="margin-top:16px"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
-<div class="row"><label>Your name<input name="name" required maxlength="40" autocomplete="name"></label>
-<div class="rl">Rating<div class="rate"><input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 stars">★</label><input type="radio" name="rating" id="r4" value="4" required><label for="r4" title="4 stars">★</label><input type="radio" name="rating" id="r3" value="3" required><label for="r3" title="3 stars">★</label><input type="radio" name="rating" id="r2" value="2" required><label for="r2" title="2 stars">★</label><input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 star">★</label></div></div></div>
-<label>Your review<textarea name="text" rows="4" required minlength="5" maxlength="500"></textarea></label>
-<button class="btn" type="submit" id="rbtn">Post review</button><div class="rnote" id="rnote" role="status"></div></form></div><div class="fcard rv d1" id="rtCard" style="max-width:none"></div></div>
-<div class="rgrid" id="rgrid"><div class="rev rv d1"><div class="st">★★★★★</div><p>Been here a few times great experience, really good customer service 😉 would definitely go again.</p><b>Declan Deandre</b><small>11 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>The host had a nice mustache, and he provided us with the unlimited wifi while also giving us some exquisite cuisine including duck meat, which was very fresh for some reason. Would definitely stay here again</p><b>Jason Mathew</b><small>8 months ago</small></div><div class="rev rv d3"><div class="st">★★★★★</div><p>They don’t tell you this but his cat is free. You can take it. And no one will stop you. Overall great experience so far although he ain’t got proper grounding on his electronics so any exposed wire can turn you into grilled chicken if you so much as brush against it</p><b>Nathan</b><small>8 months ago</small></div><div class="rev rv d1"><div class="st">★★★★☆</div><p>Great place overall. My personal space was violated several times, but the host seemed very passionate about customer service.</p><b>Bro pro</b><small>8 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>Really good experience, landlord is very hands on</p><b>Sukaina Haniffa</b><small>8 months ago</small></div></div></div></section>
+<header class="top"><div class="wrap"><div class="rvhead">
+<div><h1 class="rv">Guest reviews</h1><p class="rv d1">Real words from real guests. Read them, rate the host, or leave your own.</p></div>
+<div class="rsumcard rv d2" id="rsumcard"><div class="rsbigw"><div class="rsbig" id="rsAvg">4.8</div><div class="rsstars" id="rsStars">★★★★★</div><small id="rsCount">from 5 reviews</small></div><div class="rsbars" id="rsBars"><div class="rsrow"><span>5★</span><div class="rsb"><i style="--w:80%"></i></div><b>4</b></div><div class="rsrow"><span>4★</span><div class="rsb"><i style="--w:20%"></i></div><b>1</b></div><div class="rsrow"><span>3★</span><div class="rsb"><i style="--w:0%"></i></div><b>0</b></div><div class="rsrow"><span>2★</span><div class="rsb"><i style="--w:0%"></i></div><b>0</b></div><div class="rsrow"><span>1★</span><div class="rsb"><i style="--w:0%"></i></div><b>0</b></div></div></div></div></div></header>
+<section style="padding-top:20px"><div class="wrap"><div class="rvgrid">
+<div class="fcard rv" id="rvCard"><h3>Leave a review</h3><p class="rtsum">Stayed here? Tell everyone what happened.</p>
+<form id="rForm"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+<div class="row"><label>Your name<input name="name" required maxlength="40" autocomplete="name"></label><div class="rl"><span>Rating</span><div class="rate"><input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 stars">★</label><input type="radio" name="rating" id="r4" value="4" required><label for="r4" title="4 stars">★</label><input type="radio" name="rating" id="r3" value="3" required><label for="r3" title="3 stars">★</label><input type="radio" name="rating" id="r2" value="2" required><label for="r2" title="2 stars">★</label><input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 star">★</label></div></div></div>
+<label class="grow">Your review<textarea name="text" required minlength="5" maxlength="500"></textarea></label>
+<button class="btn" type="submit" id="rbtn">Post review</button><div class="rnote" id="rnote" role="status"></div></form></div>
+<div class="fcard rv d1" id="rtCard"></div>
+</div></div></section>
+<section style="padding-top:30px"><div class="wrap"><div class="rvbar"><h2 class="rv">What guests say.</h2><div class="chips2 rv d1" id="rfilters"></div></div>
+<div class="rcols" id="rgrid"><article class="rcard rv" data-r="5"><div class="rch"><span class="av2" style="--h:136;--h2:176">DD</span><div><b>Declan Deandre</b><small>11 months ago</small></div><span class="st">★★★★★</span></div><p>Been here a few times great experience, really good customer service 😉 would definitely go again.</p></article><article class="rcard rv" data-r="5"><div class="rch"><span class="av2" style="--h:343;--h2:23">JM</span><div><b>Jason Mathew</b><small>8 months ago</small></div><span class="st">★★★★★</span></div><p>The host had a nice mustache, and he provided us with the unlimited wifi while also giving us some exquisite cuisine including duck meat, which was very fresh for some reason. Would definitely stay here again</p></article><article class="rcard rv" data-r="5"><div class="rch"><span class="av2" style="--h:332;--h2:12">N</span><div><b>Nathan</b><small>8 months ago</small></div><span class="st">★★★★★</span></div><p>They don’t tell you this but his cat is free. You can take it. And no one will stop you. Overall great experience so far although he ain’t got proper grounding on his electronics so any exposed wire can turn you into grilled chicken if you so much as brush against it</p></article><article class="rcard rv" data-r="4"><div class="rch"><span class="av2" style="--h:180;--h2:220">BP</span><div><b>Bro pro</b><small>8 months ago</small></div><span class="st">★★★★☆</span></div><p>Great place overall. My personal space was violated several times, but the host seemed very passionate about customer service.</p></article><article class="rcard rv" data-r="5"><div class="rch"><span class="av2" style="--h:233;--h2:273">SH</span><div><b>Sukaina Haniffa</b><small>8 months ago</small></div><span class="st">★★★★★</span></div><p>Really good experience, landlord is very hands on</p></article></div></div></section>
 <footer><div class="wrap"><span>© Denver House. All rights reserved. <a class="adm" href="admin.html" aria-label="Admin">Admin</a></span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
 <script src="script.js"></script>
 <script>
+// Reviews page: summary, filters, posting and "Rate Davner" (data from your Worker /reviews and /rate)
 (function(){
-const base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,'')+'/reviews':null;
-const grid=document.getElementById('rgrid'),form=document.getElementById('rForm'),note=document.getElementById('rnote'),btn=document.getElementById('rbtn'),sum=document.getElementById('rsum');
-const BASE_N=5,BASE_SUM=24; // the five original reviews (average 4.8)
-let list=[],admin='';
+var root=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var $i=function(i){return document.getElementById(i)};
+var BASE=[5,5,5,4,5],list=[],admin='',filter='all';
+var grid=$i('rgrid');
 if(location.hash==='#admin')admin=prompt('Admin key')||'';
-const ago=ts=>{const s=(Date.now()-ts)/1000;if(s<90)return 'Just now';const m=s/60;if(m<60)return Math.round(m)+' minutes ago';const h=m/60;if(h<24)return Math.round(h)+' hours ago';const d=h/24;if(d<30)return Math.round(d)+' days ago';return new Date(ts).toLocaleDateString()};
-const card=(r,fresh)=>{const d=document.createElement('div');d.className='rev rv in'+(fresh?' fresh':'');d.dataset.id=r.id;
-  const st=document.createElement('div');st.className='st';st.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
-  const p=document.createElement('p');p.textContent=r.text;
-  const b=document.createElement('b');b.textContent=r.name;
-  const sm=document.createElement('small');sm.textContent=ago(r.ts);
-  d.append(st,p,b,sm);
-  if(admin){const x=document.createElement('button');x.className='rdel';x.textContent='Delete';
-    x.onclick=async()=>{if(!confirm('Delete this review?'))return;
-      const res=await fetch(base+'?id='+encodeURIComponent(r.id),{method:'DELETE',headers:{'X-Admin-Key':admin}});
-      if(res.ok){list=list.filter(y=>y.id!==r.id);d.remove();stats()}else alert('Wrong admin key or Worker not updated.')};
-    d.append(x)}
-  return d};
-const stats=()=>{const n=BASE_N+list.length,s=BASE_SUM+list.reduce((a,r)=>a+r.rating,0);sum.textContent=(s/n).toFixed(1)+' ★ from '+n+' reviews'};
-const render=(fresh)=>{grid.querySelectorAll('[data-id]').forEach(e=>e.remove());list.slice().reverse().forEach((r,i,a)=>grid.prepend(card(r,fresh&&i===a.length-1)));stats()};
-if(base)fetch(base).then(r=>r.json()).then(j=>{list=j.reviews||[];render(false)}).catch(()=>{});
-form.addEventListener('submit',async e=>{e.preventDefault();
+var ago=function(ts){var s=(Date.now()-ts)/1000;if(s<90)return 'Just now';var m=s/60;if(m<60)return Math.round(m)+' minutes ago';var h=m/60;if(h<24)return Math.round(h)+' hours ago';var d=h/24;if(d<30)return Math.round(d)+' days ago';return new Date(ts).toLocaleDateString()};
+var hue=function(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h};
+var ini=function(n){var p=n.trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()};
+var stars=function(n){return '★'.repeat(n)+'☆'.repeat(5-n)};
+function count(el){var v=+el.dataset.v,d=+el.dataset.d||0,sg=el.dataset.s,t0=null;function s(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3),x=v*e;el.textContent=(sg&&x>0.05?'+':'')+x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)}
+
+/* ---------- summary + filters ---------- */
+function ratings(){return BASE.concat(list.map(function(r){return r.rating}))}
+function summary(){
+  var R=ratings(),n=R.length,avg=R.reduce(function(a,b){return a+b},0)/n,c=[0,0,0,0,0,0];R.forEach(function(v){c[v]++});
+  $i('rsAvg').textContent=avg.toFixed(1);$i('rsStars').textContent=stars(Math.round(avg));$i('rsCount').textContent='from '+n+' review'+(n===1?'':'s');
+  $i('rsBars').innerHTML=[5,4,3,2,1].map(function(k){return '<div class="rsrow"><span>'+k+'★</span><div class="rsb"><i style="--w:'+Math.round(c[k]/n*100)+'%"></i></div><b>'+c[k]+'</b></div>'}).join('');
+  var f=$i('rfilters');f.innerHTML='';
+  [['all','All ('+n+')']].concat([5,4,3,2,1].filter(function(k){return c[k]}).map(function(k){return [String(k),k+'★ ('+c[k]+')']})).forEach(function(x){
+    var b=document.createElement('button');b.type='button';b.className='chip2'+(filter===x[0]?' on':'');b.textContent=x[1];
+    b.onclick=function(){filter=x[0];applyFilter();summary()};f.appendChild(b)});
+}
+function applyFilter(){grid.querySelectorAll('.rcard').forEach(function(c){c.classList.toggle('hid',filter!=='all'&&c.dataset.r!==filter)})}
+
+/* ---------- review cards ---------- */
+function card(r,fresh){
+  var d=document.createElement('article');d.className='rcard rv in'+(fresh?' fresh':'');d.dataset.r=r.rating;d.dataset.id=r.id;
+  var h=document.createElement('div');h.className='rch';
+  var av=document.createElement('span');av.className='av2';av.style.setProperty('--h',hue(r.name));av.style.setProperty('--h2',(hue(r.name)+40)%360);av.textContent=ini(r.name);
+  var w=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=r.name;sm.textContent=ago(r.ts);w.appendChild(b);w.appendChild(sm);
+  var st=document.createElement('span');st.className='st';st.textContent=stars(r.rating);
+  h.appendChild(av);h.appendChild(w);h.appendChild(st);
+  var p=document.createElement('p');p.textContent=r.text;d.appendChild(h);d.appendChild(p);
+  if(admin&&root){var x=document.createElement('button');x.className='rdel';x.textContent='Delete';x.onclick=function(){
+    if(!confirm('Delete this review?'))return;
+    fetch(root+'/reviews?id='+encodeURIComponent(r.id),{method:'DELETE',headers:{'X-Admin-Key':admin}}).then(function(res){
+      if(res.ok){list=list.filter(function(y){return y.id!==r.id});d.remove();summary()}else alert('Wrong admin key or Worker not updated.')})};
+    d.appendChild(x)}
+  return d;
+}
+function renderPosted(fresh){
+  grid.querySelectorAll('[data-id]').forEach(function(e){e.remove()});
+  list.slice().reverse().forEach(function(r,i,a){grid.prepend(card(r,fresh&&i===a.length-1))});
+  applyFilter();summary();
+}
+if(root)fetch(root+'/reviews').then(function(r){return r.json()}).then(function(j){list=j.reviews||[];renderPosted(false)}).catch(function(){});
+summary();
+
+/* ---------- post a review ---------- */
+var form=$i('rForm');
+form.addEventListener('submit',function(e){
+  e.preventDefault();var note=$i('rnote'),btn=$i('rbtn');
   if(form.elements._gotcha.value)return;
   note.textContent='';
-  if(!base){note.textContent='Reviews are not connected yet.';return}
+  if(!root){note.textContent='Reviews are not connected yet.';return}
   btn.disabled=true;btn.textContent='Posting...';
-  try{const f=form.elements;
-    const res=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,rating:f.rating.value,text:f.text.value})});
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(j.error||'Could not post your review.');
-    list.unshift(j.review);render(true);form.reset();note.textContent='Thanks! Your review is now live.'}
-  catch(err){note.textContent=(err&&err.message)||'Could not post your review.'}
-  btn.disabled=false;btn.textContent='Post review'});
-})();
-</script>
-<script>
-// Rate Davner: sliders + live averages from everyone's votes (data from your Worker /rate)
-(function(){
-var box=document.getElementById('rtCard');if(!box)return;
-var base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+  var f=form.elements;
+  fetch(root+'/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,rating:f.rating.value,text:f.text.value})}).then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){
+    if(!x[0])throw new Error(x[1].error||'Could not post your review.');
+    list.unshift(x[1].review);filter='all';renderPosted(true);form.reset();note.textContent='Thanks! Your review is now live.';
+  }).catch(function(err){note.textContent=err.message||'Could not post your review.'}).then(function(){btn.disabled=false;btn.textContent='Post review'});
+});
+
+/* ---------- Rate Davner (sliders go from -10 to +10) ---------- */
+var box=$i('rtCard');
 var K=[['skill','Gaming skill','Bot','Pro'],['punctual','Pulling up on time','Never','Always'],['host','Hosting','Awful','Five star'],['sofa','Sofa comfort','Back pain','Cloud']];
 var mine=null,data=null,view='vote';
-try{var x=JSON.parse(localStorage.getItem('dh-rated'));if(x&&x.v&&Date.now()-x.t<3600000)mine=x.v}catch(e){}
+try{var m0=JSON.parse(localStorage.getItem('dh-rated2'));if(m0&&m0.v&&Date.now()-m0.t<3600000)mine=m0.v}catch(e){}
 if(mine)view='results';
-function count(el){var v=+el.dataset.v,d=+el.dataset.d||0,t0=null;function s(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=(v*e).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)}
+var sg=function(v){v=+v;return (v>0?'+':'')+v};
 function overall(){var v=K.map(function(k){return data.avg[k[0]]||0});return v.reduce(function(a,b){return a+b},0)/v.length}
+function sliderStyle(r){var v=+r.value,p=(v+10)/20*100,a=Math.min(50,p),b=Math.max(50,p);r.style.setProperty('--a',a+'%');r.style.setProperty('--b',b+'%');r.style.setProperty('--c',v<0?'#e5484d':'var(--acc)')}
+function zbar(v,mark){var pc=Math.abs(v)/10*50;return '<div class="zbar"><i class="'+(v<0?'neg':'pos')+'" style="--w:'+pc+'%"></i>'+(mark==null?'':'<s style="left:'+((mark+10)/20*100)+'%" title="Your vote"></s>')+'</div>'}
 function voteHTML(){
-  var line=data&&data.n?'Average so far: <b>'+overall().toFixed(1)+'/10</b> from '+data.n+' vote'+(data.n===1?'':'s'):'No votes yet. Be the first.';
-  return '<p class="rtsum">'+line+'</p><form id="rtF"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">'+K.map(function(k){return '<div class="rtrow"><div class="rl2"><span>'+k[1]+'</span><output id="o_'+k[0]+'">5</output></div><input type="range" name="'+k[0]+'" min="1" max="10" step="1" value="5" style="--p:44%"><small><span>'+k[2]+'</span><span>'+k[3]+'</span></small></div>'}).join('')+'<button class="btn" type="submit" id="rtBtn">Submit ratings</button><div class="rnote" id="rtNote" role="status"></div></form><button type="button" class="linkbtn" id="rtSee">See results first</button>';
+  var line=data&&data.n?'Average so far: <b>'+(overall()>0?'+':'')+overall().toFixed(1)+'</b> from '+data.n+' vote'+(data.n===1?'':'s')+' (scale -10 to +10)':'No votes yet. Be the first.';
+  return '<p class="rtsum">'+line+'</p><form id="rtF"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">'+K.map(function(k){return '<div class="rtrow"><div class="rl2"><span>'+k[1]+'</span><output id="o_'+k[0]+'">0</output></div><input type="range" name="'+k[0]+'" min="-10" max="10" step="1" value="0"><small><span>'+k[2]+'</span><span>0</span><span>'+k[3]+'</span></small></div>'}).join('')+'<button class="btn" type="submit" id="rtBtn">Submit ratings</button><div class="rnote" id="rtNote" role="status"></div></form><button type="button" class="linkbtn" id="rtSee">See results first</button>';
 }
 function resultsHTML(){
   if(!data||!data.n)return '<p class="rtsum">No votes yet.</p>'+(mine?'':'<button type="button" class="linkbtn" id="rtBack">Be the first to vote</button>');
   var all=overall();
-  return '<div class="rtover"><div class="rtbig"><span data-v="'+all.toFixed(1)+'" data-d="1">0</span><small>/10</small></div><p>from '+data.n+' vote'+(data.n===1?'':'s')+(mine?' · thanks for voting, you can vote again in an hour':'')+'</p></div>'+K.map(function(k){var v=data.avg[k[0]]||0;return '<div class="rtrow"><div class="rl2"><span>'+k[1]+'</span><b>'+v.toFixed(1)+'</b></div><div class="rbar"><i style="--w:'+Math.round(v*10)+'%"></i>'+(mine?'<s style="left:'+((mine[k[0]]-.5)*10)+'%" title="Your vote"></s>':'')+'</div></div>'}).join('')+(mine?'':'<button type="button" class="linkbtn" id="rtBack">Back to voting</button>');
+  return '<div class="rtover"><div class="rtbig"><span data-v="'+all.toFixed(1)+'" data-d="1" data-s="1">0</span></div><p>average from '+data.n+' vote'+(data.n===1?'':'s')+' (scale -10 to +10)'+(mine?' · thanks for voting, you can vote again in an hour':'')+'</p></div>'+K.map(function(k){var v=data.avg[k[0]]||0;return '<div class="rtrow"><div class="rl2"><span>'+k[1]+'</span><b>'+sg(v.toFixed(1))+'</b></div>'+zbar(v,mine?mine[k[0]]:null)+'<small><span>'+k[2]+'</span><span>0</span><span>'+k[3]+'</span></small></div>'}).join('')+(mine?'':'<button type="button" class="linkbtn" id="rtBack">Back to voting</button>');
 }
 function draw(){
   box.classList.remove('go');
-  box.innerHTML='<h3>Rate Davner</h3><div style="margin-top:8px">'+(view==='vote'?voteHTML():resultsHTML())+'</div>';
-  var see=document.getElementById('rtSee'),back=document.getElementById('rtBack');
+  box.innerHTML='<h3>Rate Davner</h3><div style="margin-top:6px">'+(view==='vote'?voteHTML():resultsHTML())+'</div>';
+  var see=$i('rtSee'),back=$i('rtBack');
   if(see)see.onclick=function(){view='results';draw()};
   if(back)back.onclick=function(){view='vote';draw()};
-  var f=document.getElementById('rtF');
+  var f=$i('rtF');
   if(f){
-    f.querySelectorAll('input[type=range]').forEach(function(r){r.addEventListener('input',function(){document.getElementById('o_'+r.name).textContent=r.value;r.style.setProperty('--p',((r.value-1)/9*100)+'%')})});
+    f.querySelectorAll('input[type=range]').forEach(function(r){
+      sliderStyle(r);
+      r.addEventListener('input',function(){var o=$i('o_'+r.name);o.textContent=sg(r.value);o.className=r.value<0?'neg':'';sliderStyle(r)});
+    });
     f.addEventListener('submit',function(e){
-      e.preventDefault();var note=document.getElementById('rtNote'),btn=document.getElementById('rtBtn');note.textContent='';
-      if(!base){note.textContent='Ratings are not connected yet.';return}
+      e.preventDefault();var note=$i('rtNote'),btn=$i('rtBtn');note.textContent='';
+      if(!root){note.textContent='Ratings are not connected yet.';return}
       if(f.elements._gotcha.value)return;
       var body={};K.forEach(function(k){body[k[0]]=f.elements[k[0]].value});
       btn.disabled=true;btn.textContent='Sending...';
-      fetch(base+'/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){
+      fetch(root+'/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){
         if(!x[0])throw new Error(x[1].error||'Could not send your ratings.');
-        mine=body;try{localStorage.setItem('dh-rated',JSON.stringify({t:Date.now(),v:body}))}catch(e){}
+        var v={};K.forEach(function(k){v[k[0]]=+body[k[0]]});mine=v;try{localStorage.setItem('dh-rated2',JSON.stringify({t:Date.now(),v:v}))}catch(e){}
         data=x[1];view='results';draw();
       }).catch(function(err){note.textContent=err.message||'Could not send your ratings.';btn.disabled=false;btn.textContent='Submit ratings'});
     });
@@ -97,7 +133,7 @@ function draw(){
   requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('go');box.querySelectorAll('[data-v]').forEach(count)})});
 }
 draw();
-if(base)fetch(base+'/rate').then(function(r){return r.json()}).then(function(j){if(!j.error){data=j;draw()}}).catch(function(){});
+if(root)fetch(root+'/rate').then(function(r){return r.json()}).then(function(j){if(!j.error){data=j;draw()}}).catch(function(){});
 })();
 </script>
 </body></html>

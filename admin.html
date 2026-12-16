@@ -43,7 +43,7 @@ function render(d){
   var c4=card('Davner ratings',[btn('Reset votes',function(){if(confirm('Reset all rating votes?'))act('reset_ratings')},true)]);
   var names={skill:'Gaming skill',punctual:'Pulling up on time',host:'Hosting',sofa:'Sofa comfort'};
   if(!d.rate.n)c4.appendChild(el('p','aempty','No votes yet.'));
-  Object.keys(names).forEach(function(k){if(d.rate.avg[k]==null)return;var r=el('div','arow');r.appendChild(el('div','q',names[k]+': '+d.rate.avg[k]+'/10'));var b=el('div','rbar'),i=el('i');i.style.width=d.rate.avg[k]*10+'%';b.appendChild(i);r.appendChild(b);c4.appendChild(r)});
+  Object.keys(names).forEach(function(k){if(d.rate.avg[k]==null)return;var r=el('div','arow');r.appendChild(el('div','q',names[k]+': '+(d.rate.avg[k]>0?'+':'')+d.rate.avg[k]+' (scale -10 to +10)'));var b=el('div','rbar'),i=el('i');i.style.width=((d.rate.avg[k]+10)/20*100)+'%';b.appendChild(i);r.appendChild(b);c4.appendChild(r)});
   dash.appendChild(c4);
 
   var c5=card('Tools');

@@ -25,6 +25,9 @@
 <div class="gst rv"><small>Skill level</small><b>Debatable</b></div>
 <div class="gst rv d1"><small>Ping</small><b>100+ ms</b></div>
 <div class="gst rv d2"><small>Snacks</small><b>Not included</b></div></div></div></section>
+<section id="music" style="padding-top:20px;display:none"><div class="wrap"><div class="eye rv">Now listening</div><h2 class="rv">What's playing.</h2>
+<p class="topsum rv">Davner doesn't use Cider, so this is my music instead.</p>
+<div class="music rv d1" id="mCard"><div class="mart"><img id="mArt" alt=""></div><div class="minfo"><div class="mtag"><span class="meq"><i></i><i></i><i></i><i></i></span><span id="mState">Playing now</span></div><div class="mti" id="mTitle"></div><div class="mar" id="mArtist"></div><div class="mal" id="mAlbum"></div><div class="mbar" id="mBarW"><i id="mBar"></i></div><div class="mtime" id="mTime"><span id="mPos">0:00</span><span id="mDur">0:00</span></div></div></div></div></section>
 <section id="top" style="padding-top:20px;display:none"><div class="wrap"><div class="gcols" id="gcols">
 <div class="gcol" id="recent"><div class="eye rv">Recently played</div><h2 class="rv">Last 2 weeks.</h2><p class="topsum rv" id="recsum"></p><div class="tg" id="rg"></div></div>
 <div class="gcol"><div class="eye rv">Most played</div><h2 class="rv">Top games.</h2><p class="topsum rv" id="topsum"></p><div class="tg" id="tg"></div></div>
@@ -344,6 +347,52 @@ form.addEventListener('submit',function(e){
     render(j);
   }).catch(function(){note.textContent='Could not reach the Worker. Try again.'}).then(function(){btn.disabled=false;btn.textContent='Challenge'});
 });
+})();
+</script>
+
+<script>
+// Now listening: shows the site owner's music through the Cider public link
+(function(){
+var sec=document.getElementById('music');if(!sec)return;
+var ENDPOINT='https://exp-rise.cider.sh/api/v2/link/public/-6tDw5H_MI1tLfm9OH2xXQ';
+var root=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,''):null;
+var state=null,viaWorker=false,$i=function(i){return document.getElementById(i)};
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function poll(){
+  if(document.hidden&&state)return;
+  (viaWorker&&root?get(root+'/music'):get(ENDPOINT))
+    .catch(function(){if(!viaWorker&&root){viaWorker=true;return get(root+'/music')}throw 0})
+    .then(function(j){if(j&&!j.error){state=j;draw()}})
+    .catch(function(){if(!state)sec.style.display='none'});
+}
+function art(t){var u=t&&t.artwork&&t.artwork.url;return u?String(u).replace('{w}','600').replace('{h}','600').replace('{f}','jpg'):''}
+function mmss(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function pos(){
+  if(!state||state.status==='idle'||!state.playback)return 0;
+  var p=state.playback,rate=p.rate==null?1:p.rate;
+  if(state.status!=='playing')return p.positionMs;
+  var el=Math.max(0,Date.now()-p.at)*rate;
+  return p.durationMs>0?Math.min(p.durationMs,p.positionMs+el):p.positionMs+el;
+}
+function draw(){
+  var t=state.track||(state.lastPlayed&&state.lastPlayed.track);
+  if(!t||!t.title){sec.style.display='none';return}
+  sec.style.display='block';
+  var st=state.status,card=$i('mCard'),u=art(t);
+  $i('mTitle').textContent=t.title;$i('mArtist').textContent=t.artist||'';$i('mAlbum').textContent=(t.album&&t.album.title)||'';
+  $i('mState').textContent=st==='playing'?'Playing now':st==='paused'?'Paused':'Last played';
+  card.classList.toggle('paused',st!=='playing');
+  var img=$i('mArt');if(u&&img.getAttribute('src')!==u){img.src=u;card.style.setProperty('--art','url('+JSON.stringify(u)+')')}
+  var live=!!(state.playback&&state.playback.durationMs>0&&st!=='idle');
+  $i('mBarW').style.display=$i('mTime').style.display=live?'':'none';
+  tick();
+}
+function tick(){
+  if(!state||!state.playback||!(state.playback.durationMs>0)||state.status==='idle')return;
+  var p=pos(),d=state.playback.durationMs;
+  $i('mBar').style.width=(p/d*100)+'%';$i('mPos').textContent=mmss(p);$i('mDur').textContent=mmss(d);
+}
+poll();setInterval(poll,15000);setInterval(tick,500);
 })();
 </script>
 </body></html>
